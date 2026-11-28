@@ -39,10 +39,10 @@ struct OrderBook
     Container orders;
 
     // Get the type of the index tagged with 'my_tag'
-    using ByOrderID_t = typename Container::template index<clordid>::type;
+    using ByOrderID_t = typename Container::template index<orderid>::type;
     using ByClOrdID_t = typename Container::template index<clordid>::type;
 
-    ByOrderID_t& ByOrderID = orders.template get<clordid>();
+    ByOrderID_t& ByOrderID = orders.template get<orderid>();
     ByClOrdID_t& ByClOrdID = orders.template get<clordid>();
 
     template<typename Config>

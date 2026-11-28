@@ -25,14 +25,14 @@ public:
     {
         if (auto [present, cfg] = config("Control.Fill.Cancel"); present) {
             auto count = load(cfg);
-            log << level::debug << here << " Loaded " << count << " Fill Cancel entries." << std::endl;
+            log << level::debug << ts << " Loaded " << count << " Fill Cancel entries." << std::endl;
         }
     }
 
     void clear()
     {
         auto count = Generic::clear();
-        log << level::debug << here << " Cleared " << count << " Fill Cancel entries." << std::endl;
+        log << level::debug << ts << " Cleared " << count << " Fill Cancel entries." << std::endl;
     }
 };
 

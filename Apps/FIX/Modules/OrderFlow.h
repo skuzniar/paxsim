@@ -67,6 +67,7 @@ private:
     {
         log << level::trace << oflow << here << std::endl;
         auto o = m_factory.order(msg);
+        log << level::debug << ts << ' ' << o << std::endl;
         if (!m_orderbook.orders.insert(o).second) {
             std::string error = "Duplicate client order ID: " + o.clordID();
             log << level::error << ts << here << ' ' << error << std::endl;
@@ -90,6 +91,7 @@ private:
         }
 
         auto o = m_factory.order(msg, *itr);
+        log << level::debug << ts << ' ' << o << std::endl;
         idx.erase(itr);
         if (!m_orderbook.orders.insert(o).second) {
             std::string error = "Duplicate client order ID: " + o.clordID();
@@ -112,6 +114,7 @@ private:
         }
 
         itr->status(Order::Status::Canceled);
+        log << level::debug << ts << ' ' << *itr << std::endl;
         auto ret = next.put(m_factory.accept(msg, *itr));
         idx.erase(itr);
 

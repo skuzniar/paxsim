@@ -10,14 +10,13 @@ import impl.util as util
 def run(client, simctl):
     '''Fills cancelled'''
 
-    # Clear simulator controls and put blank fill and fill cancel  inctructions
+    # Clear simulator controls and put blank fill inctructions
     simctl.send(
             simctl.Admin.Command({ "Clear":  True }),
             simctl.Order.Fill([
                 { "Quantity":  101, "Price": 1.23 },
                 { "Quantity":  202, "Price": 2.34 },
-                ]),
-            simctl.Fill.Cancel({ "Reason": "Consent" }))
+                ]))
 
     #-- New Buy order with two fills
     nor = util.fixmsg(util.new_order_header, util.new_order_body, __doc__, client)
@@ -35,13 +34,18 @@ def run(client, simctl):
         ({35:'8'}, {39:'1', 150:'1', 11:nor.getField(11), 31:'2.340', 32:'202', 151:'5801'})
         ])
 
-    return
+    # Clear simulator controls and put blank fill cancel inctructions
+    simctl.send(
+            simctl.Admin.Command({ "Clear":  True }),
+            simctl.Fill.Cancel({ "Reason": "Consent" }))
 
     # Two trade cancells
     client.expect_all([
             ({35:'8'}, {39:'1', 150:'5', 11:nor.getField(11), 31:'0.000', 32:'0'}),
             ({35:'8'}, {39:'1', 150:'5', 11:nor.getField(11), 31:'0.000', 32:'0'}),
             ])
+
+    return;
 
     #-- Cancel order
     can = util.fixmsg(util.cancel_order_header, util.cancel_order_body, __doc__, client)
