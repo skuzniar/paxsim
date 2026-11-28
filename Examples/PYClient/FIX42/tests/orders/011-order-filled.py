@@ -11,8 +11,9 @@ def run(client, simctl):
     '''Order filled'''
 
     # Clear simulator controls and put blank fill inctructions
-    simctl.send(simctl.Admin.Command({ "Clear":  True }))
-    simctl.send(simctl.Order.Fill([{ "Quantity":  100, "Price": 1.23 }]))
+    simctl.send(
+            simctl.Admin.Command({ "Clear":  True }),
+            simctl.Order.Fill([{ "Quantity":  100, "Price": 1.23 }]))
 
     #-- New Buy order with one fill
     nor = util.fixmsg(util.new_order_header, util.new_order_body, __doc__, client)

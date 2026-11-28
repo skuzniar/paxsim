@@ -23,11 +23,12 @@ class Control:
     def stop(self):
         self.sock.close()
 
-    def send(self, command):
+    def send(self, *commands):
         if not self.connected():
             self.sock.connect((self.host, self.port))
-        string = json.dumps(command)
-        self.sock.send(bytes(string + '\0', "utf-8"))
+        for command in commands:
+            string = json.dumps(command)
+            self.sock.send(bytes(string + '\0', "utf-8"))
 
         response = self.sock.recv(1024)
         if response:

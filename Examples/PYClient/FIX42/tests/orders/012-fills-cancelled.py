@@ -11,12 +11,13 @@ def run(client, simctl):
     '''Fills cancelled'''
 
     # Clear simulator controls and put blank fill and fill cancel  inctructions
-    simctl.send(simctl.Admin.Command({ "Clear":  True }))
-    simctl.send(simctl.Order.Fill([
-        { "Quantity":  101, "Price": 1.23 },
-        { "Quantity":  202, "Price": 2.34 },
-        ]))
-    simctl.send(simctl.Fill.Cancel({ "Reason": "Consent" }))
+    simctl.send(
+            simctl.Admin.Command({ "Clear":  True }),
+            simctl.Order.Fill([
+                { "Quantity":  101, "Price": 1.23 },
+                { "Quantity":  202, "Price": 2.34 },
+                ]),
+            simctl.Fill.Cancel({ "Reason": "Consent" }))
 
     #-- New Buy order with two fills
     nor = util.fixmsg(util.new_order_header, util.new_order_body, __doc__, client)
