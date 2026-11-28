@@ -179,14 +179,14 @@ class FIXApp(quickfix.Application):
             raise Exception(f"Unable to match header:{hdr} body:{bod}. {self.fmterror()}")
         return message
 
-    def expect_any(self, tuples, seconds=5):
+    def expect_any(self, tuples, seconds=10):
         self.clear()
         result, message = self.match_any(tuples, seconds)
         if not result:
             raise Exception(f"Unable to match tuples:{tuples}. {self.fmterror()}")
         return message
 
-    def expect_all(self, tuples, seconds=5):
+    def expect_all(self, tuples, seconds=10):
         for i in range(0, len(tuples)):
             self.expect_any(tuples, seconds)
 

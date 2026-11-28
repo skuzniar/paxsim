@@ -78,7 +78,7 @@ private:
     {
         log << level::trace << ts << ' ' << here << ' ' << fill << std::endl;
         Fill f = Fill(order, static_cast<int>(fill["Quantity"]), static_cast<double>(fill["Price"]));
-        log << level::debug << ts << ' ' << f << std::endl;
+        log << level::debug << ts << here << ' ' << f << std::endl;
         auto [cumqty, avgprx] = m_fillsbook.cumulative(order.orderID());
         if (order.quantity() - cumqty >= f.quantity()) {
             if (!m_fillsbook.fills.insert(f).second) {

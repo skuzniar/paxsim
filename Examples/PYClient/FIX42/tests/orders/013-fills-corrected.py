@@ -10,30 +10,33 @@ import impl.util as util
 def run(client, simctl):
     '''Fills corrected'''
 
-    # Clear simulator controls
-    simctl.send(simctl.Admin.Command({ "Clear":  True }))
+    # Clear simulator controls and put blank fill and fill correct inctructions
+    simctl.send(
+            simctl.Admin.Command({ "Clear":  True }),
+            simctl.Order.Fill([
+                { "Quantity":  101, "Price": 1.23 },
+                { "Quantity":  202, "Price": 2.34 },
+                ]),
+            simctl.Fill.Correct({"Reason": "UserRequested", "Quantity":  100, "Price":  1.23 }),
+                )
 
     #-- New Buy order with four fills
     nor = util.fixmsg(util.new_order_header, util.new_order_body, __doc__, client)
     nor.setField(fix.OrdType('2'))
     nor.setField(fix.Price(48.20))
     nor.setField(fix.Side('1'))
-    nor.setField(fix.OrderQty(6105))
+    nor.setField(fix.OrderQty(6104))
 
     client.send(nor)
     client.expect({35:'8'}, {39:'0', 150:'0', 11:nor.getField(11)})
 
-    # Two partial fills
+    # Two partial fills and fill corrections
     client.expect_all([
-        ({35:'8'}, {39:'1', 150:'1', 11:nor.getField(11), 31:'11.230', 32:'1101', 151:'5004'}),
-        ({35:'8'}, {39:'1', 150:'1', 11:nor.getField(11), 31:'22.340', 32:'2202', 151:'2802'})
+        ({35:'8'}, {39:'1', 150:'1', 11:nor.getField(11), 31:'1.230', 32:'101', 151:'6003'}),
+        ({35:'8'}, {39:'1', 150:'1', 11:nor.getField(11), 31:'2.340', 32:'202', 151:'5801'}),
+        ({35:'8'}, {39:'1', 150:'5', 11:nor.getField(11), 31:'1.230', 32:'100'}),
+        ({35:'8'}, {39:'1', 150:'5', 11:nor.getField(11), 31:'1.230', 32:'100'}),
         ])
-
-    # Two trade corrections
-    client.expect_all([
-            ({35:'8'}, {39:'1', 150:'5', 11:nor.getField(11), 31:'1.240', 32:'1011'}),
-            ({35:'8'}, {39:'1', 150:'5', 11:nor.getField(11), 31:'2.350', 32:'2022'}),
-            ])
 
     #-- Cancel order
     can = util.fixmsg(util.cancel_order_header, util.cancel_order_body, __doc__, client)

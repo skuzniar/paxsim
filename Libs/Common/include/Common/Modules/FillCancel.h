@@ -68,7 +68,6 @@ private:
     template<typename Next>
     void cancel(const Fill& fill, const Config& params, Next& next)
     {
-        log << level::debug << ts << ' ' << fill << std::endl;
         auto itr = m_orderbook.ByOrderID.find(fill.orderID());
         if (itr == m_orderbook.ByOrderID.end()) {
             log << level::error << ts << here << ' ' << "Unable to find order for order ID: " << fill.orderID() << std::endl;
@@ -80,6 +79,7 @@ private:
     template<typename Next>
     void cancel(const Fill& fill, const Order& order, const Config& params, Next& next)
     {
+        log << level::debug << ts << here << ' ' << fill << std::endl;
         fill.cancel();
         next.put(m_factory.cancel(fill, order, params));
     }

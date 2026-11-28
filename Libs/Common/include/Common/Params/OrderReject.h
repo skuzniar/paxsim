@@ -29,15 +29,17 @@ public:
         void init(const Config& config)
         {
             if (auto [present, cfg] = config("Control.Order.Reject.Enter"); present) {
-                auto count = load(cfg);
-                log << level::debug << ts << " Loaded " << count << " Reject Enter entries." << std::endl;
+                if (auto count = load(cfg); count > 0) {
+                    log << level::debug << ts << " Loaded " << count << " Reject Enter entries." << std::endl;
+                }
             }
         }
 
         void clear()
         {
-            auto count = Generic::clear();
-            log << level::debug << ts << " Cleared " << count << " Reject Enter entries." << std::endl;
+            if (auto count = Generic::clear(); count > 0) {
+                log << level::debug << ts << " Cleared " << count << " Reject Enter entries." << std::endl;
+            }
         }
     };
 
@@ -52,15 +54,17 @@ public:
         void init(const Config& config)
         {
             if (auto [present, cfg] = config("Control.Order.Reject.Replace"); present) {
-                auto count = load(cfg);
-                log << level::debug << ts << " Loaded " << count << " Reject Replace entries." << std::endl;
+                if (auto count = load(cfg); count > 0) {
+                    log << level::debug << ts << " Loaded " << count << " Reject Replace entries." << std::endl;
+                }
             }
         }
 
         void clear()
         {
-            auto count = Generic::clear();
-            log << level::debug << ts << " Cleared " << count << " Reject Replace entries." << std::endl;
+            if (auto count = Generic::clear(); count > 0) {
+                log << level::debug << ts << " Cleared " << count << " Reject Replace entries." << std::endl;
+            }
         }
     };
 
@@ -75,15 +79,17 @@ public:
         void init(const Config& config)
         {
             if (auto [present, cfg] = config("Control.Order.Reject.Cancel"); present) {
-                auto count = load(cfg);
-                log << level::debug << ts << " Loaded " << count << " Reject Cancel entries." << std::endl;
+                if (auto count = load(cfg); count > 0) {
+                    log << level::debug << ts << " Loaded " << count << " Reject Cancel entries." << std::endl;
+                }
             }
         }
 
         void clear()
         {
-            auto count = Generic::clear();
-            log << level::debug << ts << " Cleared " << count << " Reject Cancel entries." << std::endl;
+            if (auto count = Generic::clear(); count > 0) {
+                log << level::debug << ts << " Cleared " << count << " Reject Cancel entries." << std::endl;
+            }
         }
     };
 
@@ -112,46 +118,6 @@ public:
     Replace replace;
     Cancel  cancel;
 };
-
-/*
-//---------------------------------------------------------------------------------------------------------------------
-// Order Reject Replace scenario parameters.
-//---------------------------------------------------------------------------------------------------------------------
-class OrderRejectReplace : public Generic<Common::Config>
-{
-public:
-    explicit OrderRejectReplace(const Config& config)
-    {
-        init(config);
-    }
-
-    void init(const Config& config)
-    {
-        if (auto [present, cfg] = config("Order.Reject.Replace"); present) {
-            load(cfg);
-        }
-    }
-};
-
-//---------------------------------------------------------------------------------------------------------------------
-// Order Reject Cancel scenario parameters.
-//---------------------------------------------------------------------------------------------------------------------
-class OrderRejectCancel : public Generic<Common::Config>
-{
-public:
-    explicit OrderRejectCancel(const Config& config)
-    {
-        init(config);
-    }
-
-    void init(const Config& config)
-    {
-        if (auto [present, cfg] = config("Order.Reject.Cancel"); present) {
-            load(cfg);
-        }
-    }
-};
-*/
 
 } // namespace Common::Params
 #endif

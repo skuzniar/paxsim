@@ -24,15 +24,17 @@ public:
     void init(const Config& config)
     {
         if (auto [present, cfg] = config("Control.Order.Cancel"); present) {
-            auto count = load(cfg);
-            log << level::debug << ts << " Loaded " << count << " Order Cancel entries." << std::endl;
+            if (auto count = load(cfg); count > 0) {
+                log << level::debug << ts << " Loaded " << count << " Order Cancel entries." << std::endl;
+            }
         }
     }
 
     void clear()
     {
-        auto count = Generic::clear();
-        log << level::debug << ts << " Cleared " << count << " Order Cancel entries." << std::endl;
+        if (auto count = Generic::clear(); count > 0) {
+            log << level::debug << ts << " Cleared " << count << " Order Cancel entries." << std::endl;
+        }
     }
 };
 

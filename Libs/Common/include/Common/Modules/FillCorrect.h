@@ -80,9 +80,9 @@ private:
     template<typename Next>
     void correct(const Fill& fill, const Order& order, const Config& params, Next& next)
     {
-        log << level::trace << ts << here << std::endl;
-        fill.m_quantity = static_cast<int>(params["NewQuantity"]);
-        fill.m_price    = static_cast<double>(params["NewPrice"]);
+        log << level::debug << ts << here << ' ' << fill << std::endl;
+        fill.m_quantity = static_cast<int>(params["Quantity"]);
+        fill.m_price    = static_cast<double>(params["Price"]);
         next.put(m_factory.correct(fill, order, params));
     }
 
