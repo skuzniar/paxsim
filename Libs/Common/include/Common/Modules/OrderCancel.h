@@ -52,9 +52,12 @@ private:
     void cancell(Next& next)
     {
         for (const auto& order : m_orderbook) {
-            for (const auto& [selector, qualifier] : m_params) {
-                if (selector.empty() || m_factory.matches(order, selector)) {
-                    cancel(order, qualifier, next);
+            if (order.alive()) {
+                for (const auto& [selector, qualifier] : m_params) {
+                    if (selector.empty() || m_factory.matches(order, selector)) {
+                        cancel(order, qualifier, next);
+                        break;
+                    }
                 }
             }
         }

@@ -3,7 +3,7 @@
 
 #include "Common/Config.h"
 
-#include <vector>
+#include <list>
 #include <cstddef>
 
 namespace Common::Params {
@@ -25,7 +25,16 @@ public:
     {
         return parameters.begin();
     }
+    auto begin()
+    {
+        return parameters.begin();
+    }
+
     auto end() const
+    {
+        return parameters.end();
+    }
+    auto end()
     {
         return parameters.end();
     }
@@ -35,6 +44,13 @@ public:
         auto count = parameters.size();
         parameters.clear();
         return count;
+    }
+
+    using iterator = std::list<std::pair<Selector, Qualifier>>::iterator;
+
+    iterator erase(iterator iter)
+    {
+        return parameters.erase(iter);
     }
 
 protected:
@@ -47,7 +63,7 @@ protected:
         return parameters.size() - bcount;
     }
 
-    std::vector<std::pair<Selector, Qualifier>> parameters;
+    std::list<std::pair<Selector, Qualifier>> parameters;
 };
 
 } // namespace Common::Params

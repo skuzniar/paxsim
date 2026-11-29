@@ -54,7 +54,7 @@ struct Server
 
     // Handler defines message processing pipeline
     using Handler = PaxSim::Core::
-        Pipeline<Parser, PaxSim::Core::Flareout<Session, OrderReject, OrderFlow, OrderCancelOnDisconnect, OrderCancel, FillCancel, OrderFill>, Writer>;
+        Pipeline<Parser, PaxSim::Core::Flareout<Session, OrderReject, OrderFlow, OrderCancelOnDisconnect, OrderCancel, OrderFill, FillCancel>, Writer>;
 
     using CtlParser = Common::Control::Parser;
     using CtlAdmin  = Common::Control::Admin<Params>;

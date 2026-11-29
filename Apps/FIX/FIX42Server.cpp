@@ -56,7 +56,7 @@ struct Server
 
     // Handler will be used once the session has been created.
     using Handler =
-        Pipeline<Parser, Flareout<Session, OrderReject, OrderFlow, OrderCancelOnDisconnect, OrderCancel, FillCancel, FillCorrect, OrderFill>, Writer>;
+        Pipeline<Parser, Flareout<Session, OrderReject, OrderFlow, OrderCancelOnDisconnect, OrderCancel, OrderFill, FillCancel, FillCorrect>, Writer>;
 
     using CtlParser = Common::Control::Parser;
     using CtlAdmin  = Common::Control::Admin<Params>;

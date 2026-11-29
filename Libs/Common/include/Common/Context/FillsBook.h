@@ -63,7 +63,7 @@ struct FillsBook
 
         auto range = oidx.equal_range(id);
         for (auto itr = range.first; itr != range.second; ++itr) {
-            if (itr->live()) {
+            if (itr->alive()) {
                 qty += itr->quantity();
                 avg += itr->quantity() * itr->price();
             }

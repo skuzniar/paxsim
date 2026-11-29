@@ -56,9 +56,15 @@ private:
     {
         log << level::trace << ts << ' ' << here << std::endl;
         for (const auto& order : m_orderbook) {
-            for (const auto& [selector, qualifier] : m_params) {
-                if (selector.empty() || m_factory.matches(order, selector)) {
-                    fills(order, qualifier, next);
+            if (order.alive()) {
+                for (auto itr = m_params.begin(); itr != m_params.end();) {
+                    const auto& [selector, qualifier] = *itr;
+                    if (selector.empty() || m_factory.matches(order, selector)) {
+                        fills(order, qualifier, next);
+                        itr = m_params.erase(itr);
+                    } else {
+                        ++itr;
+                    }
                 }
             }
         }

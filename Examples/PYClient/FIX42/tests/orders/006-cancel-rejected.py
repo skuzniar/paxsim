@@ -35,3 +35,15 @@ def run(client, simctl):
     client.send(can)
     client.expect({35:'9'}, {39:'0', 434:'F', 11:can.getField(11), 41:can.getField(41)})
 
+    # Clear simulator controls
+    simctl.send(simctl.Admin.Command({ "Clear":  True }))
+
+    #-- Cancel order
+    can = util.fixmsg(util.cancel_order_header, util.cancel_order_body, __doc__, client)
+    can.setField(fix.OrigClOrdID(nor.getField(11)))
+    can.setField(fix.OrdType(nor.getField(40)))
+    can.setField(fix.Side(nor.getField(54)))
+
+    client.send(can)
+    client.expect({35:'8'}, {39:'4', 150:'4', 11:can.getField(11), 41:can.getField(41)})
+

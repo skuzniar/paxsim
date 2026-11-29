@@ -56,7 +56,7 @@ private:
     void correct(Next& next)
     {
         for (const auto& fill : m_fillsbook) {
-            if (fill.live()) {
+            if (fill.alive()) {
                 for (const auto& [selector, qualifier] : m_params) {
                     if (selector.empty() || m_factory.matches(fill, selector)) {
                         correct(fill, qualifier, next);

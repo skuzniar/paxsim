@@ -636,7 +636,7 @@ public:
         return m_price;
     }
 
-    bool live() const
+    bool alive() const
     {
         return m_live;
     }
