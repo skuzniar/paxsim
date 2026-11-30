@@ -167,7 +167,7 @@ public:
         return omsg.commit();
     }
 
-    OMessage reject(const NewOrderSingle& msg, int code, std::string& text)
+    OMessage reject(const NewOrderSingle& msg, int reason, std::string& text)
     {
         log << level::trace << oflow << here << std::endl;
         auto omsg = make(msg_type::ExecutionReport);
@@ -185,7 +185,7 @@ public:
         omsg.push_back_int(tag::CumQty, 0);
         omsg.push_back_decimal(tag::Price, split(to_float(msg[tag::Price])));
         omsg.push_back_decimal(tag::AvgPx, split(0));
-        omsg.push_back_int(tag::OrdRejReason, code);
+        omsg.push_back_int(tag::OrdRejReason, reason);
         omsg.push_back_string(tag::Text, text);
 
         return omsg.commit();
@@ -195,8 +195,8 @@ public:
     {
         auto omsg = make(msg_type::ExecutionReport);
 
-        int         code = static_cast<int>(params["Reason"]);
-        std::string text = static_cast<std::string>(params["Text"]);
+        int         reason = static_cast<int>(params["Reason"]);
+        std::string text   = static_cast<std::string>(params["Text"]);
 
         omsg.push_back_string(tag::ClOrdID, msg[tag::ClOrdID]);
         omsg.push_back_string(tag::Symbol, msg[tag::Symbol]);
@@ -211,7 +211,7 @@ public:
         omsg.push_back_int(tag::CumQty, 0);
         omsg.push_back_string(tag::Price, msg[tag::Price]);
         omsg.push_back_decimal(tag::AvgPx, split(0));
-        omsg.push_back_int(tag::OrdRejReason, code);
+        omsg.push_back_int(tag::OrdRejReason, reason);
         omsg.push_back_string(tag::Text, text);
 
         return omsg.commit();
@@ -269,7 +269,7 @@ public:
         return omsg.commit();
     }
 
-    OMessage reject(const OrderCancelReplaceRequest& msg, int code, std::string& text)
+    OMessage reject(const OrderCancelReplaceRequest& msg, int reason, std::string& text)
     {
         log << level::trace << oflow << here << std::endl;
         auto omsg = make(msg_type::OrderCancelReject);
@@ -279,13 +279,13 @@ public:
         omsg.push_back_string(tag::OrigClOrdID, msg[tag::OrigClOrdID]);
         omsg.push_back_char(tag::OrdStatus, std::underlying_type_t<Order::Status>(Order::Status::Rejected));
         omsg.push_back_char(tag::CxlRejResponseTo, 'G');
-        omsg.push_back_int(tag::CxlRejReason, code);
+        omsg.push_back_int(tag::CxlRejReason, reason);
         omsg.push_back_string(tag::Text, text);
 
         return omsg.commit();
     }
 
-    OMessage reject(const OrderCancelReplaceRequest& msg, const Order& o, int code, std::string& text)
+    OMessage reject(const OrderCancelReplaceRequest& msg, const Order& o, int reason, std::string& text)
     {
         log << level::trace << oflow << here << std::endl;
         auto omsg = make(msg_type::OrderCancelReject);
@@ -295,7 +295,7 @@ public:
         omsg.push_back_string(tag::OrigClOrdID, msg[tag::OrigClOrdID]);
         omsg.push_back_char(tag::OrdStatus, std::underlying_type_t<Order::Status>(o.status()));
         omsg.push_back_char(tag::CxlRejResponseTo, 'G');
-        omsg.push_back_int(tag::CxlRejReason, code);
+        omsg.push_back_int(tag::CxlRejReason, reason);
         omsg.push_back_string(tag::Text, text);
 
         return omsg.commit();
@@ -305,15 +305,15 @@ public:
     {
         auto omsg = make(msg_type::OrderCancelReject);
 
-        int         code = static_cast<int>(params["Reason"]);
-        std::string text = static_cast<std::string>(params["Text"]);
+        int         reason = static_cast<int>(params["Reason"]);
+        std::string text   = static_cast<std::string>(params["Text"]);
 
         omsg.push_back_string(tag::OrderID, "NONE");
         omsg.push_back_string(tag::ClOrdID, msg[tag::ClOrdID]);
         omsg.push_back_string(tag::OrigClOrdID, msg[tag::OrigClOrdID]);
         omsg.push_back_char(tag::OrdStatus, '8');
         omsg.push_back_char(tag::CxlRejResponseTo, 'G');
-        omsg.push_back_int(tag::CxlRejReason, code);
+        omsg.push_back_int(tag::CxlRejReason, reason);
         omsg.push_back_string(tag::Text, text);
 
         return omsg.commit();
@@ -357,7 +357,7 @@ public:
         return omsg.commit();
     }
 
-    OMessage reject(const OrderCancelRequest& msg, int code, std::string& text)
+    OMessage reject(const OrderCancelRequest& msg, int reason, std::string& text)
     {
         log << level::trace << oflow << here << std::endl;
         auto omsg = make(msg_type::OrderCancelReject);
@@ -366,13 +366,13 @@ public:
         omsg.push_back_string(tag::OrigClOrdID, msg[tag::OrigClOrdID]);
         omsg.push_back_char(tag::OrdStatus, std::underlying_type_t<Order::Status>(Order::Status::Rejected));
         omsg.push_back_char(tag::CxlRejResponseTo, 'F');
-        omsg.push_back_int(tag::CxlRejReason, code);
+        omsg.push_back_int(tag::CxlRejReason, reason);
         omsg.push_back_string(tag::Text, text);
 
         return omsg.commit();
     }
 
-    OMessage reject(const OrderCancelRequest& msg, const Order& o, int code, std::string& text)
+    OMessage reject(const OrderCancelRequest& msg, const Order& o, int reason, std::string& text)
     {
         log << level::trace << oflow << here << std::endl;
         auto omsg = make(msg_type::OrderCancelReject);
@@ -381,7 +381,7 @@ public:
         omsg.push_back_string(tag::OrigClOrdID, msg[tag::OrigClOrdID]);
         omsg.push_back_char(tag::OrdStatus, std::underlying_type_t<Order::Status>(o.status()));
         omsg.push_back_char(tag::CxlRejResponseTo, 'F');
-        omsg.push_back_int(tag::CxlRejReason, code);
+        omsg.push_back_int(tag::CxlRejReason, reason);
         omsg.push_back_string(tag::Text, text);
 
         return omsg.commit();
@@ -391,14 +391,14 @@ public:
     {
         auto omsg = make(msg_type::OrderCancelReject);
 
-        int         code = static_cast<int>(params["Reason"]);
-        std::string text = static_cast<std::string>(params["Text"]);
+        int         reason = static_cast<int>(params["Reason"]);
+        std::string text   = static_cast<std::string>(params["Text"]);
 
         omsg.push_back_string(tag::ClOrdID, msg[tag::ClOrdID]);
         omsg.push_back_string(tag::OrigClOrdID, msg[tag::OrigClOrdID]);
         omsg.push_back_char(tag::OrdStatus, std::underlying_type_t<Order::Status>(order.status()));
         omsg.push_back_char(tag::CxlRejResponseTo, 'F');
-        omsg.push_back_int(tag::CxlRejReason, code);
+        omsg.push_back_int(tag::CxlRejReason, reason);
         omsg.push_back_string(tag::Text, text);
 
         return omsg.commit();
@@ -434,8 +434,8 @@ public:
         log << level::trace << oflow << here << std::endl;
         auto omsg = make(msg_type::ExecutionReport);
 
-        int         code = static_cast<int>(params["Reason"]);
-        std::string text = static_cast<std::string>(params["Text"]);
+        int         reason = static_cast<int>(params["Reason"]);
+        std::string text   = static_cast<std::string>(params["Text"]);
 
         omsg.push_back_string(tag::ClOrdID, o.clordID());
         omsg.push_back_string(tag::Symbol, o.symbol());
@@ -445,7 +445,7 @@ public:
         omsg.push_back_char(tag::ExecTransType, '0');
         omsg.push_back_int(tag::OrderQty, o.quantity());
         omsg.push_back_decimal(tag::Price, split(o.price()));
-        omsg.push_back_int(tag::OrdRejReason, code);
+        omsg.push_back_int(tag::OrdRejReason, reason);
         omsg.push_back_string(tag::Text, text);
 
         set_fills(omsg, o);

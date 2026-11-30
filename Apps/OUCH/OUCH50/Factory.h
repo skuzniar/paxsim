@@ -188,7 +188,7 @@ public:
         log << level::trace << ts << ' ' << here << ' ' << '[' << msg << ']' << std::endl;
         OrderRejected omsg;
 
-        int reason = static_cast<int>(params["Error"]);
+        int reason = static_cast<int>(params["Reason"]);
 
         omsg.timestamp  = Timestamp::now();
         omsg.userRefNum = msg.userRefNum;
@@ -256,7 +256,7 @@ public:
         log << level::trace << ts << ' ' << here << ' ' << '[' << msg << ']' << std::endl;
         OrderRejected omsg;
 
-        int reason = static_cast<int>(params["Error"]);
+        int reason = static_cast<int>(params["Reason"]);
 
         omsg.timestamp  = Timestamp::now();
         omsg.userRefNum = msg.newUserRefNum;
@@ -307,7 +307,7 @@ public:
         log << level::trace << ts << ' ' << here << ' ' << '[' << msg << ']' << std::endl;
         CancelRejected omsg;
 
-        int reason = static_cast<int>(params["Error"]);
+        int reason = static_cast<int>(params["Reason"]);
 
         omsg.timestamp  = Timestamp::now();
         omsg.userRefNum = msg.userRefNum;
