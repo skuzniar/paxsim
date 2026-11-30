@@ -44,7 +44,7 @@ class TheApp:
         return loctuples
 
     # --- Test cases entry points
-    def run(self):
+    def run(self, interactive):
         """Run"""
 
         if len(self.loctuples) == 0:
@@ -67,12 +67,24 @@ class TheApp:
             fixapp.start()
             logmon.start()
 
-            self.interact(loader, fixapp, simctl, logmon)
+            if interactive:
+                self.interact(loader, fixapp, simctl, logmon)
+            else:
+                self.execute(loader, fixapp, simctl, logmon)
 
             logmon.stop()
             fixapp.stop()
             simctl.stop()
             proctl.stop()
+
+    def execute(self, loader, fixapp, simctl, logmon):
+        if not fixapp.waitForLogon():
+            print("Failed to logon, exiting...")
+            return
+
+        runner = Runner(fixapp, simctl, logmon)
+        for idx in range(1, loader.size() + 1):
+            runner.run(loader.file(idx))
 
     def interact(self, loader, fixapp, simctl, logmon):
         def prompt():
@@ -124,15 +136,19 @@ class TheApp:
 
                 print("Invalid option:", opt)
 
-def main(root):
+def main(root, interactive):
     try:
         theapp = TheApp(root)
-        theapp.run()
+        theapp.run(interactive)
     except Exception as e:
         print("Exception occured:", e)
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description='The App')
-    parser.add_argument('--root', type=str, default='.', help='Root directory containing test suite')
+    parser.add_argument('-r', '--root', type=str, default='.', help='Root directory containing test suite')
+    parser.add_argument('-i', '--interactive', help='Interactive mode', action='store_true')
     args = parser.parse_args()
-    main(args.root)
+    print("root: ", args.root)
+    print("interactive: ", args.interactive)
+    main(args.root, args.interactive)
+
