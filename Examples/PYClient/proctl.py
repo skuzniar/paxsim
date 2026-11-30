@@ -26,31 +26,31 @@ class ProCtl:
         pass
 
     # Simulator command
-    def scmd(self):
+    def simcmd(self):
         paths = [
                 '~/git/paxsim',
                 '~/dvlp/paxsim',
            ]
 
-        sexe = locate(paths, "PAXSim")
-        scfg = locate([os.getcwd()], "PAXSim.cfg")
+        simexe = locate(paths, "PAXSim")
+        simcfg = locate([os.getcwd()], "PAXSim.cfg")
 
         cmd = None
-        if sexe and scfg:
-            cmd = sexe + " -c " + scfg
+        if simexe and simcfg:
+            cmd = simexe + " -c " + simcfg
         return cmd
 
     def start(self):
-        cmds = [ self.scmd(), ]
+        commands = [ self.simcmd(), ]
 
         self.procs = []
         self.sells = selectors.DefaultSelector()
 
-        for cmd in cmds:
-            print("Starting: ", cmd)
+        for command in commands:
+            print("Starting: ", command)
 
-            p =subprocess.Popen(
-                cmd.split(),
+            p = subprocess.Popen(
+                command.split(),
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT,
                 universal_newlines=True,
