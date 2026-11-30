@@ -37,6 +37,17 @@ public:
       : Parts(std::forward<Args>(args)...)...
     {
     }
+
+    template<typename Config>
+    void init(const Config& config)
+    {
+        (Parts::init(config), ...);
+    }
+
+    void clear()
+    {
+        (Parts::clear(), ...);
+    }
 };
 
 //----------------------------------------------------------------------------------------------------------------------

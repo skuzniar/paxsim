@@ -28,7 +28,6 @@
 #include "Common/Params/OrderCancel.h"
 #include "Common/Params/OrderFill.h"
 #include "Common/Params/FillCancel.h"
-#include "Common/Params/Store.h"
 
 #include "Common/Config.h"
 
@@ -37,10 +36,13 @@ namespace OUCH::OUCH50 {
 struct Server
 {
     // Params is an aggregate of parameter classes.
-    using Params = Common::Params::Store<Common::Params::OrderReject, Common::Params::OrderFill, Common::Params::OrderCancel, Common::Params::FillCancel>;
+    using Params = Aggregate<Common::Params::OrderReject, Common::Params::OrderFill, Common::Params::OrderCancel, Common::Params::FillCancel>;
 
-    // Context is an aggregate of context classes.
-    using Context = PaxSim::Core::Aggregate<Context::Session, Context::OrderBook, Context::FillsBook, Params>;
+    // Books is an aggregate of various storage classes
+    using Books = Aggregate<Context::OrderBook, Context::FillsBook>;
+
+    // Context is an aggregate of all classes that must last past the handler session.
+    using Context = Aggregate<Context::Session, Books, Params>;
 
     using Parser                  = OUCH::Modules::Parser<OUCH::OUCH50::Factory>;
     using Session                 = OUCH::Modules::Session<OUCH::OUCH50::Factory>;
