@@ -26,7 +26,7 @@ def run(client, simctl):
     client.expect({35:'8'}, {39:'0', 150:'0', 11:nor.getField(11)})
 
     # One partial fill
-    client.expect({35:'8'}, {39:'1', 150:'1', 11:nor.getField(11), 31:'1.230', 32:'100', 151:'6001'})
+    client.expect({35:'8'}, {39:'1', 150:'1', 11:nor.getField(11), 31:1.23, 32:100, 151:6001})
 
     #-- Cancel order
     can = util.fixmsg(util.cancel_order_header, util.cancel_order_body, __doc__, client)
@@ -35,7 +35,7 @@ def run(client, simctl):
     can.setField(fix.Side(nor.getField(54)))
 
     client.send(can)
-    client.expect({35:'8'}, {39:'4', 150:'4', 11:can.getField(11), 41:can.getField(41), 151:'6001'})
+    client.expect({35:'8'}, {39:'4', 150:'4', 11:can.getField(11), 41:can.getField(41), 151:6001})
 
     # Clear simulator controls and put blank fill inctructions
     simctl.send(simctl.Admin.Command({ "Clear":  True }))
@@ -56,8 +56,8 @@ def run(client, simctl):
 
     # Two partial fills
     client.expect_all([
-        ({35:'8'}, {39:'1', 150:'1', 11:nor.getField(11), 31:'1.230', 32:'100', 151:'6002'}),
-        ({35:'8'}, {39:'1', 150:'1', 11:nor.getField(11), 31:'2.340', 32:'200', 151:'5802'})
+        ({35:'8'}, {39:'1', 150:'1', 11:nor.getField(11), 31:1.23, 32:100, 151:6002}),
+        ({35:'8'}, {39:'1', 150:'1', 11:nor.getField(11), 31:2.34, 32:200, 151:5802})
         ])
 
     #-- Cancel order
@@ -67,7 +67,7 @@ def run(client, simctl):
     can.setField(fix.Side(nor.getField(54)))
 
     client.send(can)
-    client.expect({35:'8'}, {39:'4', 150:'4', 11:can.getField(11), 41:can.getField(41), 151:'5802'})
+    client.expect({35:'8'}, {39:'4', 150:'4', 11:can.getField(11), 41:can.getField(41), 151:5802})
 
     # Clear simulator controls and put blank fill inctructions
     simctl.send(simctl.Admin.Command({ "Clear":  True }))
@@ -90,9 +90,9 @@ def run(client, simctl):
 
     # Three partial fills
     client.expect_all([
-        ({35:'8'}, {39:'1', 150:'1', 11:nor.getField(11), 31:'1.230', 32:'100', 151:'6003'}),
-        ({35:'8'}, {39:'1', 150:'1', 11:nor.getField(11), 31:'2.340', 32:'200', 151:'5803'}),
-        ({35:'8'}, {39:'1', 150:'1', 11:nor.getField(11), 31:'3.450', 32:'300', 151:'5503'})
+        ({35:'8'}, {39:'1', 150:'1', 11:nor.getField(11), 31:1.230, 32:100, 151:6003}),
+        ({35:'8'}, {39:'1', 150:'1', 11:nor.getField(11), 31:2.340, 32:200, 151:5803}),
+        ({35:'8'}, {39:'1', 150:'1', 11:nor.getField(11), 31:3.450, 32:300, 151:5503})
             ])
 
     #-- Cancel order
@@ -102,5 +102,5 @@ def run(client, simctl):
     can.setField(fix.Side(nor.getField(54)))
 
     client.send(can)
-    client.expect({35:'8'}, {39:'4', 150:'4', 11:can.getField(11), 41:can.getField(41), 151:'5503'})
+    client.expect({35:'8'}, {39:'4', 150:'4', 11:can.getField(11), 41:can.getField(41), 151:5503})
 
