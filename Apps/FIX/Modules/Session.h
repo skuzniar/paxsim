@@ -57,7 +57,7 @@ public:
         }
 
         m_context.iSequenceAdvance();
-        log << level::debug << ts << here << ' ' << m_context.iSequence() << ':' << msg[tag::MsgSeqNum] << std::endl;
+        log << level::trace << ts << here << ' ' << m_context.iSequence() << ':' << msg[tag::MsgSeqNum] << std::endl;
 
         // TODO - Check incoming sequence number
 

@@ -13,7 +13,7 @@ def run(client, simctl):
 
     # Clear simulator controls and put blank fill and fill correct inctructions
     simctl.send(
-        simctl.Admin.Clear(), 
+        simctl.Admin.Clear(),
         simctl.Order.Fill([
             {"Quantity": 101, "Price": 1.23},
             {"Quantity": 202, "Price": 2.34},
@@ -38,6 +38,9 @@ def run(client, simctl):
         ({35: "8"}, {39: "1", 150: "5", 11: nor.getField(11), 31: 1.23, 32: 100}),
         ({35: "8"}, {39: "1", 150: "5", 11: nor.getField(11), 31: 1.23, 32: 100}),
     ])
+
+    # Clear simulator controls to prevent further corrections
+    simctl.send(simctl.Admin.Clear({"Parameters": True}))
 
     # -- Cancel order
     can = util.fixmsg(util.cancel_order_header, util.cancel_order_body, __doc__, client)
