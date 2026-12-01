@@ -247,15 +247,19 @@ public:
 
     explicit operator int() const
     {
-        return m_json.isInteger() ? m_json.operator int() : int();
+        return m_json.isInteger() ? m_json.asInteger() : int();
+    }
+    explicit operator bool() const
+    {
+        return m_json.isBool() ? m_json.asBool() : bool();
     }
     explicit operator double() const
     {
-        return m_json.isReal() ? m_json.operator double() : double();
+        return m_json.isReal() ? m_json.asReal() : double();
     }
     explicit operator std::string() const
     {
-        return m_json.isString() ? m_json.operator std::string() : std::string();
+        return m_json.isString() ? m_json.asString() : std::string();
     }
 
     auto begin() const

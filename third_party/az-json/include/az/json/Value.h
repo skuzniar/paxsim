@@ -114,22 +114,6 @@ public:
     std::string  asString() const;
     std::wstring asWideString() const;
 
-    /// SFK
-    explicit operator int() const
-    {
-        return asInteger();
-    }
-    explicit operator double() const
-    {
-        return asReal();
-    }
-    explicit operator std::string() const
-    {
-        return asString();
-    }
-
-    /// SFK
-
     Value& convert(Type);
     Value  convert(Type) const;
 

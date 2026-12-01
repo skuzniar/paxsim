@@ -57,10 +57,13 @@ private:
         if (qualifier.empty()) {
             m_params.clear();
             m_books.clear();
-        } else if (auto [present, _] = qualifier("Parameters"); present) {
-            m_params.clear();
-        } else if (auto [present, _] = qualifier("Books"); present) {
-            m_books.clear();
+        } else {
+            if (auto [present, on] = qualifier("Parameters"); present && static_cast<bool>(on)) {
+                m_params.clear();
+            }
+            if (auto [present, on] = qualifier("Books"); present && static_cast<bool>(on)) {
+                m_books.clear();
+            }
         }
         next.put("OK");
     }
