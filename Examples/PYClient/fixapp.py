@@ -144,12 +144,13 @@ class FIXApp(quickfix.Application):
             self.iqlock.acquire()
             try:
                 for i, m in enumerate(self.iqueue):
-                    for hdr, bod in tuples:
+                    for t, (hdr, bod) in enumerate(tuples):
                         retv, errtag, errmsg = self.compare(hdr, m.getHeader())
                         if retv:
                             retv, errtag, errmsg = self.compare(bod, m)
                             if retv:
                                 self.iqueue.pop(i)
+                                tuples.pop(t)
                                 return retv, m
                         self.capture(errtag, errmsg)
             finally:
