@@ -57,8 +57,8 @@ class Control:
             return ret
 
         @classmethod
-        def Command(cls, command):
-            return cls.wrap("Command", command)
+        def Clear(cls, qualifier=None):
+            return cls.wrap("Clear", qualifier if qualifier else {})
 
     class Order:
         @classmethod

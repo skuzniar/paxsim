@@ -13,7 +13,7 @@ using PaxSim::Core::log;
 //---------------------------------------------------------------------------------------------------------------------
 // Control Admin command processor.
 //---------------------------------------------------------------------------------------------------------------------
-template<typename Params>
+template<typename Params, typename Books>
 class Admin
 {
     using Config = Common::Config;
@@ -22,12 +22,14 @@ public:
     template<typename Context>
     explicit Admin(Context& context)
       : m_params(context)
+      , m_books(context)
     {
     }
 
     template<typename Context>
     Admin(const Config&, Context& context)
       : m_params(context)
+      , m_books(context)
     {
     }
 
@@ -37,8 +39,8 @@ public:
         log << level::trace << ts << here << std::endl;
         try {
             Config config(msg);
-            if (auto [present, command] = config("Control.Admin.Command"); present) {
-                process(command, next);
+            if (auto [present, qualifier] = config("Control.Admin.Clear"); present) {
+                clear(qualifier, next);
                 return false;
             }
         } catch (const std::exception& e) {
@@ -50,15 +52,21 @@ public:
 
 private:
     template<typename Next>
-    void process(const Config& command, Next& next)
+    void clear(const Config& qualifier, Next& next)
     {
-        if (auto [present, _] = command("Clear"); present) {
+        if (qualifier.empty()) {
             m_params.clear();
-            next.put("OK");
+            m_books.clear();
+        } else if (auto [present, _] = qualifier("Parameters"); present) {
+            m_params.clear();
+        } else if (auto [present, _] = qualifier("Books"); present) {
+            m_books.clear();
         }
+        next.put("OK");
     }
 
     Params& m_params;
+    Books&  m_books;
 };
 
 } // namespace Common::Control

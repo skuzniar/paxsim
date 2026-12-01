@@ -61,7 +61,7 @@ struct Server
         Pipeline<Parser, Flareout<Session, OrderReject, OrderFlow, OrderCancelOnDisconnect, OrderCancel, OrderFill, FillCancel, FillCorrect>, Writer>;
 
     using CtlParser = Common::Control::Parser;
-    using CtlAdmin  = Common::Control::Admin<Params>;
+    using CtlAdmin  = Common::Control::Admin<Params, Books>;
     using CtlLoader = Common::Control::Loader<Params>;
     using CtlWriter = Common::Control::Writer;
 

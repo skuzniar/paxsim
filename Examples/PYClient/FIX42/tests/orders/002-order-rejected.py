@@ -11,7 +11,7 @@ def run(client, simctl):
     '''Order rejected'''
 
     # Clear simulator controls
-    simctl.send(simctl.Admin.Command({ "Clear":  True }))
+    simctl.send(simctl.Admin.Clear())
 
     #  Put blank reject inctructions
     simctl.send(simctl.Order.Reject.Enter({ "Reason":  11, "Text": "SimCtl testing" }))

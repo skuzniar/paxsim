@@ -1,6 +1,8 @@
 #ifndef Common_Context_FillsBook_dot_h
 #define Common_Context_FillsBook_dot_h
 
+#include "PaxSim/Core/Streamlog.h"
+
 #include <boost/multi_index_container.hpp>
 #include <boost/multi_index/mem_fun.hpp>
 #include <boost/multi_index/member.hpp>
@@ -8,6 +10,12 @@
 
 namespace Common::Context {
 
+using namespace PaxSim::Core;
+using PaxSim::Core::log;
+
+//---------------------------------------------------------------------------------------------------------------------
+// Order book. Collection of fills
+//---------------------------------------------------------------------------------------------------------------------
 namespace bmi = boost::multi_index;
 
 template<typename F>
@@ -51,6 +59,14 @@ struct FillsBook
     auto end()
     {
         return fills.end();
+    }
+
+    void clear()
+    {
+        if (auto count = fills.size(); count > 0) {
+            fills.clear();
+            log << level::debug << ts << " Cleared " << count << " fills." << std::endl;
+        }
     }
 
     // Compute the total fills for the order
