@@ -57,7 +57,7 @@ class TheApp:
 
         with chdir(location):
             proctl = ProCtl()
-            simctl = SimCtl('localhost', 8888)
+            simctl = SimCtl('localhost', 7888)
             fixapp = FIXApp()
             logmon = LogMon()
             loader = Loader()
