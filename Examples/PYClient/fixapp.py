@@ -205,61 +205,6 @@ class FIXApp(quickfix.Application):
             seconds -= 1
         return m
 
-    # --- Test cases entry points
-        '''
-    def run(self, path):
-        def prompt():
-            print("h     - Print this message.")
-            print("s     - Scan for test cases.")
-            print("l     - List available test cases.")
-            print("#|all - Run n-th test case or all.")
-            print("q     - Quit.")
-
-        if not self.waitForLogon():
-            print("Failed to logon, exiting...")
-            # return
-
-        while True:
-            try:
-                opt = str(input("==> ")).strip()
-            except Exception as e:
-                break
-
-            if not opt:
-                continue
-            if opt == "h" or opt == "?":
-                prompt()
-                continue
-            if opt == "s":
-                loader.scan()
-                print("Loaded {} test cases".format(loader.size()))
-                continue
-            if opt == "l":
-                loader.list()
-                continue
-            if opt == "q":
-                break
-            if opt == "all":
-                for idx in range(1, loader.size() + 1):
-                    self.iqueue.clear()
-                    runner.run(loader.file(idx))
-                continue
-            else:
-                try:
-                    idx = int(opt)
-                    if idx > 0 and idx <= loader.size():
-                        self.iqueue.clear()
-                        runner.run(loader.file(idx))
-                        continue
-                except Exception as e:
-                    print("Exception occured:", e, traceback.format_exc())
-                    continue
-
-                print("Invalid option:", opt)
-
-        # process.kill()
-        '''
-
 def main(suite, location):
     try:
         with chdir(location):
