@@ -8,15 +8,24 @@ import threading
 from pathlib    import Path
 from contextlib import chdir
 
-def locate(paths, pattern):
-    files = []
+def locate(paths, pattern, predicate):
     for p in paths:
-        for f in Path(os.path.expanduser(p)).rglob(pattern):
-            if Path.is_file(f):
-                files.append(f)
-    if not files:
+        p = Path(p).expanduser()
+        if not p.is_absolute():
+            p = Path.cwd() / p
+        for f in p.rglob(pattern):
+            if predicate(f):
+                return str(f)
         raise Exception(f"Unable to locate: {pattern} in: {paths}.")
-    return str(max(files, key=os.path.getctime)) if files else None
+
+def locate_f(paths, pattern):
+    return locate(paths, pattern, lambda f: f.is_file())
+
+def locate_d(paths, pattern):
+    return locate(paths, pattern, lambda f: f.is_dir())
+
+def locate_x(paths, pattern):
+    return locate(paths, pattern, lambda f: f.is_file() and os.access(f, os.X_OK))
 
 #--------------------------------------------------------------------------------------------------
 # Process controller. Runs processes it deems necessary. Here just exchange simulator.
@@ -32,8 +41,8 @@ class ProCtl:
                 '~/dvlp/paxsim',
            ]
 
-        simexe = locate(paths, "PAXSim")
-        simcfg = locate([os.getcwd()], "PAXSim.cfg")
+        simexe = locate_x(paths, "PAXSim")
+        simcfg = locate_f([os.getcwd()], "PAXSim.cfg")
 
         cmd = None
         if simexe and simcfg:
