@@ -54,6 +54,8 @@ main(int argc, char* argv[])
         }
     }
 
+    std::thread thread;
+
     try {
         // Create configuration object by parsing the file
         Common::Config config(cfgfile);
@@ -91,8 +93,6 @@ main(int argc, char* argv[])
 
         Core::IOContext iocontext;
 
-        std::thread thread;
-
         // Select the type of server to run
         const std::string& type = static_cast<std::string>(config["Application.Type"]);
 
@@ -121,6 +121,7 @@ main(int argc, char* argv[])
 
         thread.join();
     } catch (const std::exception& e) {
+        thread.join();
         std::cerr << "Application failure: " << e.what() << '.' << '\n';
     }
 

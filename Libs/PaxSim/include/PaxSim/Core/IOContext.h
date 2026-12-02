@@ -18,7 +18,12 @@ public:
     explicit IOContext()
       : m_signals(m_context, SIGINT, SIGTERM)
     {
-        m_signals.async_wait([&](auto, auto) { m_context.stop(); });
+        m_signals.async_wait([&](const auto& error, int signum) {
+            if (!error) {
+                log << level::debug << status << "Received signal " << signum << '.' << std::endl;
+                stop();
+            }
+        });
     }
 
     boost::asio::io_context& context()
