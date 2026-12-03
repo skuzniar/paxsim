@@ -56,6 +56,8 @@ class TheApp:
         print("Selected suite:", suite, "at:", location)
 
         with chdir(location):
+            print("Running suite:", suite, "at:", Path.cwd())
+
             proctl = ProCtl()
             simctl = SimCtl('localhost', 7888)
             fixapp = FIXApp()

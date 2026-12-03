@@ -8,25 +8,25 @@ import threading
 from pathlib    import Path
 from contextlib import chdir
 
-def locate(paths, pattern, predicate):
+def locate(paths, predicate, *patterns):
     for p in paths:
         p = Path(p).expanduser()
         if not p.is_absolute():
             p = Path.cwd() / p
-        for f in p.rglob(pattern):
-            if predicate(f):
-                return str(f)
+        for pattern in patterns:
+            for f in p.rglob(pattern):
+                if predicate(f):
+                    return str(f)
+    raise Exception(f"Unable to locate: {patterns} in: {paths}.")
 
-    raise Exception(f"Unable to locate: {pattern} in: {paths}.")
+def locate_f(paths, *patterns):
+    return locate(paths, lambda f: f.is_file(), *patterns)
 
-def locate_f(paths, pattern):
-    return locate(paths, pattern, lambda f: f.is_file())
+def locate_d(paths, *patterns):
+    return locate(paths, lambda f: f.is_dir(), *patterns)
 
-def locate_d(paths, pattern):
-    return locate(paths, pattern, lambda f: f.is_dir())
-
-def locate_x(paths, pattern):
-    return locate(paths, pattern, lambda f: f.is_file() and os.access(f, os.X_OK))
+def locate_x(paths, *patterns):
+    return locate(paths, lambda f: f.is_file() and os.access(f, os.X_OK), *patterns)
 
 #--------------------------------------------------------------------------------------------------
 # Process controller. Runs processes it deems necessary. Here just exchange simulator.
@@ -43,7 +43,7 @@ class ProCtl:
            ]
 
         simexe = locate_x(paths, "PAXSim")
-        simcfg = locate_f([os.getcwd()], "PAXSim.cfg")
+        simcfg = locate_f([os.getcwd()], "PAXSim.cfg", "PAXSim.json5")
 
         cmd = None
         if simexe and simcfg:
@@ -83,7 +83,7 @@ class ProCtl:
 
         self.sells.close()
         for proc in self.procs:
-            print("Stopping", proc.pid)
+            print("Stopping process", proc.pid)
             proc.kill()
             '''
             outs, errs = proc.communicate()
