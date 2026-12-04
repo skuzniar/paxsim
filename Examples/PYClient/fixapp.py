@@ -24,8 +24,9 @@ __SOH__ = chr(1)
 class FIXApp(quickfix.Application):
     """FIX App"""
 
-    def __init__(self):
+    def __init__(self, config):
         super().__init__()
+        self.config = config
 
         self.sessionID = None
         self.UID = int(time.time())

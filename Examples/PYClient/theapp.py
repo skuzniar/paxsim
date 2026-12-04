@@ -1,5 +1,5 @@
 import os
-import time
+import json
 import argparse
 import traceback
 
@@ -18,27 +18,26 @@ class TheApp:
         self.loctuples = self.locations(root)
 
     def locations(self, root):
-        paths = [
-                '~/git/theapp',
-            ]
-        paths.insert(0, root)
-
         #--- Find the set of testable locations
+        root = Path(root).expanduser()
+        if not root.is_absolute():
+            root = Path.cwd() / root
+        pattern = type(self).__name__ + '.' + "json"
+
         files = []
-        for p in paths:
-            for f in Path(os.path.expanduser(p)).rglob('.' + type(self).__name__.lower()):
+        for f in root.rglob(pattern):
+            if f.is_file():
                 files.append(str(f))
         print("TheApp - files:", files)
 
-        #--- Loctuples is a dictionary of test suite names and their locations
-        loctuples = dict()
+        #--- Loctuples is a dictionary of test suite names, their locations and the config dictionary
+        loctuples = list()
         for f in files:
-            spath = os.path.dirname(f)
-            with open(f, 'r') as file:
-                for line in file.readlines():
-                    name =  line.strip()
-                    if len(name) > 0 and not name.startswith('#'):
-                        loctuples[name] = spath if spath else '.'
+            path = os.path.dirname(f)
+            with open(f, "r", encoding="utf-8") as file:
+                data = json.load(file)
+                name = data["Name"]
+                loctuples.append((name, path, data))
 
         print("TheApp - loctuples:", loctuples)
         return loctuples
@@ -52,17 +51,17 @@ class TheApp:
             return
 
         # Pretend we chose the suite to run
-        suite, location = next(iter(self.loctuples.items()))
+        suite, location, config = next(iter(self.loctuples))
         print("Selected suite:", suite, "at:", location)
 
         with chdir(location):
             print("Running suite:", suite, "at:", Path.cwd())
 
-            proctl = ProCtl()
-            simctl = SimCtl('localhost', 7888)
-            fixapp = FIXApp()
-            logmon = LogMon()
-            loader = Loader()
+            proctl = ProCtl(config)
+            simctl = SimCtl(config)
+            fixapp = FIXApp(config)
+            logmon = LogMon(config)
+            loader = Loader(config)
 
             proctl.start()
             simctl.start()

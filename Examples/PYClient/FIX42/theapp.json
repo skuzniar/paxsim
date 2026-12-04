@@ -1,0 +1,8 @@
+{
+    "Name": "FIX42 Test Suite",
+
+    "SimCtl": {
+        "Host": "localhost",
+        "Port": 7888
+    }
+}

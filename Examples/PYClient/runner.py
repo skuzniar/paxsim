@@ -30,7 +30,7 @@ class Runner:
             elif argname == 'simctl':
                 args.append(self.simctl)
             elif argname == 'logmon':
-                args.append(self.simctl)
+                args.append(self.logmon)
             else:
                 argnames = ['client', 'simctl', 'logmon'] 
                 raise Exception(f"Invalid argument name: {argname}. Supported argument names are: {argnames}")

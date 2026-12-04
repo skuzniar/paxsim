@@ -32,8 +32,8 @@ def locate_x(paths, *patterns):
 # Process controller. Runs processes it deems necessary. Here just exchange simulator.
 #--------------------------------------------------------------------------------------------------
 class ProCtl:
-    def __init__(self):
-        pass
+    def __init__(self, config):
+        self.config = config
 
     # Simulator command
     def simcmd(self):

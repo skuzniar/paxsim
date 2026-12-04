@@ -8,7 +8,9 @@ import threading
 from contextlib import chdir
 
 class LogMon:
-    def __init__(self):
+    def __init__(self, config):
+        self.config = config
+
         # List of files and their modification times
         self.files = []
         self.times = []

@@ -6,9 +6,10 @@ import json
 # Simulator controller. Connects to simulator control port and sends controller commands.
 #--------------------------------------------------------------------------------------------------
 class Control:
-    def __init__(self, host , port):
-        self.host = host
-        self.port = port
+    def __init__(self, config):
+        cfg = config["SimCtl"]
+        self.host = cfg["Host"]
+        self.port = cfg["Port"]
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
     def start(self):
