@@ -21,31 +21,39 @@ class Runner:
         # Return the imported module
         return module
 
-    #--- Build argument list from the argument names
+    #--- Build argument list from the argument names. By enforcing argument naming we can choose which arguments to use.
     def args(self, sig):
-        args = []
+        argtuples = []
         for argname in list(arg.lower() for arg in sig.parameters.keys()):
             if argname == 'client':
-                args.append(self.client)
+                argtuples.append((argname, self.client))
             elif argname == 'simctl':
-                args.append(self.simctl)
+                argtuples.append((argname, self.simctl))
             elif argname == 'logmon':
-                args.append(self.logmon)
+                argtuples.append((argname, self.logmon))
             else:
                 argnames = ['client', 'simctl', 'logmon'] 
                 raise Exception(f"Invalid argument name: {argname}. Supported argument names are: {argnames}")
-        return args
+        return argtuples
 
     def run(self, path):
         print("Running [%s]" % path)
+
         # Purge exchange messages that should be irrelevant at this point
         self.client.purge()
         self.logmon.purge()
 
         module = self.load(path)
 
-        # By enforcing argument naming we gain the flexibility of which arguments to use
-        args = self.args(signature(module.run))
+        argtuples = self.args(signature(module.run))
 
+        # Ensure all the arguments required by the test case are valid
+        for (argn, argv) in argtuples:
+            if not argv.enabled():
+                raise Exception(f"Test case {module.__file__} requires argument: {argn} which has not been configured.")
+
+        # Peel of second part of tuples and pass it to the test case
+        args = [t[1] for t in argtuples]
         module.run(*args)
+
 

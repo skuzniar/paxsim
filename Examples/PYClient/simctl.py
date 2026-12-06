@@ -7,10 +7,18 @@ import json
 #--------------------------------------------------------------------------------------------------
 class Control:
     def __init__(self, config):
-        cfg = config["SimCtl"]
-        self.host = cfg["Host"]
-        self.port = cfg["Port"]
-        self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        cfg = config['SimCtl'] if 'SimCtl' in config else None
+        if cfg:
+            self.host = cfg["Host"]
+            self.port = cfg["Port"]
+            self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        else:
+            self.host = None
+            self.port = None
+            self.sock = None
+
+    def enabled(self):
+        return self.host and self.port
 
     def start(self):
         pass
@@ -22,7 +30,8 @@ class Control:
         '''
 
     def stop(self):
-        self.sock.close()
+        if self.sock:
+            self.sock.close()
 
     def send(self, *commands):
         if not self.connected():

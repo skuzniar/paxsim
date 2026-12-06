@@ -39,6 +39,9 @@ class FIXApp(quickfix.Application):
         self.errtag = None
         self.errmsg = None
 
+    def enabled(self):
+        return True
+
     def start(self):
         self.config       = locate([os.getcwd()], "FIXApp.cfg")
         self.settings     = quickfix.SessionSettings(self.config)

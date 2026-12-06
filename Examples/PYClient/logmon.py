@@ -25,6 +25,11 @@ class LogMon:
 
         #--- Find the log files the current location
         self.logs = glob.glob(os.getcwd() + '/' + '**/*.log', recursive=True)
+        if len(self.logs) == 0:
+            print(f"LogMon: Unable to find any files to monitor.")
+
+    def enabled(self):
+        return len(self.logs) > 0
 
     def start(self):
         for log in self.logs:

@@ -83,7 +83,12 @@ class TheApp:
 
         runner = Runner(fixapp, simctl, logmon)
         for idx in range(1, loader.size() + 1):
-            runner.run(loader.file(idx))
+            try:
+                runner.run(loader.file(idx))
+            except Exception as e:
+                print("Exception occured:", e, traceback.format_exc())
+                #--- TODO - may choose to continue
+                break
 
     def interact(self, loader, fixapp, simctl, logmon):
         def prompt():
