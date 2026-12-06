@@ -1,6 +1,23 @@
 {
     "Name": "FIX42 Test Suite",
 
+    "ProCfg": {
+        "Simulator": {
+            "Name": "Exchange Simulator",
+            "Paths": [
+                "~/git/paxsim",
+                "~/dvlp/paxsim"
+            ]
+        }
+    },
+
+    "ProCtl": {
+        "Paths": [
+            "~/git/paxsim",
+            "~/dvlp/paxsim"
+        ]
+    },
+
     "SimCtl": {
         "Host": "localhost",
         "Port": 7888

@@ -30,7 +30,7 @@ class TheApp:
                 files.append(str(f))
         print("TheApp - files:", files)
 
-        #--- Loctuples is a dictionary of test suite names, their locations and the config dictionary
+        #--- Loctuples is a list of tuples each containing a suite name, its location and the config dictionary
         loctuples = list()
         for f in files:
             path = os.path.dirname(f)
@@ -44,18 +44,16 @@ class TheApp:
 
     # --- Test cases entry points
     def run(self, interactive):
-        """Run"""
-
         if len(self.loctuples) == 0:
             print("Nothing to do. Exiting...")
             return
 
         # Pretend we chose the suite to run
         suite, location, config = next(iter(self.loctuples))
-        print("Selected suite:", suite, "at:", location)
+        print("Selected suite:", suite, "@:", location)
 
         with chdir(location):
-            print("Running suite:", suite, "at:", Path.cwd())
+            print("Running suite:", suite, "@:", Path.cwd())
 
             proctl = ProCtl(config)
             simctl = SimCtl(config)

@@ -158,7 +158,7 @@ class LogMon:
 def main(suite, location):
     try:
         with chdir(location):
-            logmon = LogMon()
+            logmon = LogMon(None)
             logmon.start()
             time.sleep(10)
             logmon.stop()
