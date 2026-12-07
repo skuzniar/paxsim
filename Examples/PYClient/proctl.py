@@ -24,20 +24,23 @@ class ProCtl:
         for (name, (command, timeout), stopcfg) in self.configurations:
             print(f"Starting: {name} [{command}]")
 
-            p = subprocess.Popen(
-                command.split(),
-                stdout=subprocess.PIPE,
-                stderr=subprocess.STDOUT,
-                universal_newlines=True,
-                bufsize=1,
-                text=True
+            proc = subprocess.Popen(
+                   command.split(),
+                   stdout=subprocess.PIPE,
+                   stderr=subprocess.STDOUT,
+                   universal_newlines=True,
+                   bufsize=1,
+                   text=True
             )
 
             time.sleep(timeout)
 
-            os.set_blocking(p.stdout.fileno(), False)
-            self.procs.append((name, p, stopcfg))
-            self.sells.register(p.stdout, selectors.EVENT_READ)
+            if proc.poll() is not None:
+                raise Exception(f"Process: {name} exited with error code: {proc.returncode}")
+
+            os.set_blocking(proc.stdout.fileno(), False)
+            self.procs.append((name, proc, stopcfg))
+            self.sells.register(proc.stdout, selectors.EVENT_READ)
 
         # Thread control
         self.run = True
@@ -46,7 +49,8 @@ class ProCtl:
 
     def stop(self):
         self.run = False
-        self.thread.join()
+        if hasattr(self, 'thread'):
+            self.thread.join()
 
         self.sells.close()
         for (name, proc, (signals, timeout)) in self.procs:
@@ -56,10 +60,10 @@ class ProCtl:
                 proc.send_signal(sig)
                 try:
                     proc.wait(timeout=timeout)
-                    return
+                    break
                 except subprocess.TimeoutExpired:
                     pass
-                proc.kill()
+            proc.kill()
 
             '''
             proc.kill()

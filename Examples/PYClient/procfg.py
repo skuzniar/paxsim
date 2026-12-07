@@ -70,7 +70,7 @@ class ProCfg:
         @classmethod
         def command(cls, config):
             paths = config['Paths'] if 'Paths' in config else ['.']
-            print(f"Searching for simulator componenets in: {paths}.")
+            print(f"Searching for simulator components in: {paths}.")
 
             simexe = locatex(paths, "PAXSim")
             simcfg = locatef([os.getcwd()], "PAXSim.cfg", "PAXSim.json5")

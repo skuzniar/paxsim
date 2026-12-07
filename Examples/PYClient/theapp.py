@@ -61,15 +61,19 @@ class TheApp:
             logmon = LogMon(config)
             loader = Loader(config)
 
-            proctl.start()
-            simctl.start()
-            fixapp.start()
-            logmon.start()
+            try:
+                proctl.start()
+                simctl.start()
+                fixapp.start()
+                logmon.start()
 
-            if interactive:
-                self.interact(loader, fixapp, simctl, logmon)
-            else:
-                self.execute(loader, fixapp, simctl, logmon)
+                if interactive:
+                    self.interact(loader, fixapp, simctl, logmon)
+                else:
+                    self.execute(loader, fixapp, simctl, logmon)
+
+            except Exception as e:
+                print("Exception occured:", e)
 
             logmon.stop()
             fixapp.stop()

@@ -52,7 +52,8 @@ class FIXApp(quickfix.Application):
         self.initiator.start()
 
     def stop(self):
-        self.initiator.stop()
+        if hasattr(self, 'initiator'):
+            self.initiator.stop()
 
     def onCreate(self, sessionID):
         print("Created Session: (%s)" % sessionID.toString())

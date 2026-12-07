@@ -49,7 +49,9 @@ class LogMon:
             print("Closed:", file.fileno())
             file.close()
         self.run = False
-        self.thread.join()
+
+        if hasattr(self, 'thread'):
+            self.thread.join()
 
     def monitor(self):
         print("Starting monitor run...")
