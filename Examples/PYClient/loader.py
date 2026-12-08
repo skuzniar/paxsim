@@ -13,7 +13,7 @@ class Record:
         self.fdoc = fdoc
 
 class Loader:
-    def __init__(self, config, verbose):
+    def __init__(self, config, tests, stage, verbose):
         self.verbose = verbose
 
         self.config = config

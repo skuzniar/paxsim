@@ -8,7 +8,7 @@ import threading
 from contextlib import chdir
 
 class LogMon:
-    def __init__(self, config, verbose):
+    def __init__(self, config, tests, stage, verbose):
         self.verbose = verbose
 
         cfg = config['LogMon'] if 'LogMon' in config else None

@@ -16,13 +16,14 @@ from runner import Runner
 class TheApp:
     ME = 'TheApp'
 
-    def __init__(self, root):
-        self.me = type(self).__name__
-        self.loctuples = self.locations(root)
+    def __init__(self, tests, stage):
+        self.tests = tests
+        self.stage = stage
+        self.loctuples = self.locations(tests)
 
-    def locations(self, root):
+    def locations(self, tests):
         #--- Find the set of testable locations
-        root = Path(root).expanduser()
+        root = Path(tests).expanduser()
         if not root.is_absolute():
             root = Path.cwd() / root
         pattern = type(self).__name__ + '.' + "json"
@@ -58,11 +59,11 @@ class TheApp:
         with chdir(location):
             print(f"TheApp - Running suite: {suite} @ {Path.cwd()}")
 
-            proctl = ProCtl(config, interactive)
-            simctl = SimCtl(config, interactive)
-            fixapp = FIXApp(config, interactive)
-            logmon = LogMon(config, interactive)
-            loader = Loader(config, interactive)
+            proctl = ProCtl(config, self.tests, self.stage, interactive)
+            simctl = SimCtl(config, self.tests, self.stage, interactive)
+            fixapp = FIXApp(config, self.tests, self.stage, interactive)
+            logmon = LogMon(config, self.tests, self.stage, interactive)
+            loader = Loader(config, self.tests, self.stage, interactive)
 
             try:
                 proctl.start()
@@ -147,19 +148,19 @@ class TheApp:
 
                 print(f"TheApp - Invalid option: {opt}")
 
-def main(root, interactive):
+def main(tests, stage, interactive):
     try:
-        theapp = TheApp(root)
+        theapp = TheApp(tests, stage)
         theapp.run(interactive)
     except Exception as e:
         print("Exception occured:", e)
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description='The App')
-    parser.add_argument('-r', '--root', type=str, default='.', help='Root directory containing test suite')
+    parser.add_argument('-t', '--tests', type=str, default='.', help='Root directory containing test suites')
+    parser.add_argument('-s', '--stage', type=str, default='.', help='Staging directory containing executables')
     parser.add_argument('-i', '--interactive', help='Interactive mode', action='store_true')
     args = parser.parse_args()
-    print("root: ", args.root)
-    print("interactive: ", args.interactive)
-    main(args.root, args.interactive)
+    print(f"tests: {args.tests} stage: {args.stage} Interactive: {args.interactive}")
+    main(args.tests, args.stage, args.interactive)
 

@@ -13,7 +13,7 @@ from procfg import ProCfg
 # Process controller. Runs configured processes.
 #--------------------------------------------------------------------------------------------------
 class ProCtl:
-    def __init__(self, config, verbose):
+    def __init__(self, config, tests, stage, verbose):
         self.verbose = verbose
 
         self.configurations = ProCfg(config).configurations()

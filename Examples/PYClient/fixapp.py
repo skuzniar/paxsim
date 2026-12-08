@@ -24,7 +24,7 @@ __SOH__ = chr(1)
 class FIXApp(quickfix.Application):
     """FIX App"""
 
-    def __init__(self, config, verbose):
+    def __init__(self, config, tests, stage, verbose):
         super().__init__()
         self.config  = config
         self.verbose = verbose

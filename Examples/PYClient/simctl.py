@@ -6,7 +6,7 @@ import json
 # Simulator controller. Connects to simulator control port and sends controller commands.
 #--------------------------------------------------------------------------------------------------
 class Control:
-    def __init__(self, config, verbose):
+    def __init__(self, config, tests, stage, verbose):
         cfg = config['SimCtl'] if 'SimCtl' in config else None
         if cfg:
             self.host = cfg["Host"]
