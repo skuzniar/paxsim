@@ -29,7 +29,10 @@ def locatex(paths, *patterns):
 # Process configuration. Provides details about starting and stopping known and generic processes.
 #--------------------------------------------------------------------------------------------------
 class ProCfg:
-    def __init__(self, config):
+    def __init__(self, config, tests, stage, verbose):
+        self.tests = tests
+        self.stage = stage
+        self.verbose = verbose
         key = type(self).__name__
         if key not in config:
             raise Exception(f"Unable to find: {key} at the top level of: {config}")
@@ -40,7 +43,7 @@ class ProCfg:
     #----------------------------------------------------------------------------------------------
     class Generic:
         @classmethod
-        def command(cls, config):
+        def command(cls, config, tests, stage, verbose):
             key = "Command"
             if key not in config:
                 raise Exception(f"Unable to find required key: {key} in: {config}")
@@ -48,28 +51,28 @@ class ProCfg:
 
         #--- Start configuration is a pair of start command and the delay in seconds after start
         @classmethod
-        def startcfg(cls, config):
-            return (cls.command(config), 1)
+        def startcfg(cls, config, tests, stage, verbose):
+            return (cls.command(config, tests, stage, verbose), 1)
 
         #--- Stop configuration is a list of kill signals to try and the delay in seconds after kill
         @classmethod
-        def stopcfg(cls, config):
+        def stopcfg(cls, config, tests, stage, verbose):
             signals = config['Kill'] if 'Kill' in config else []
             return (signals, 2)
 
         #--- Return configuration triplet consisting of name and start and stop configurations
         @classmethod
-        def configuration(cls, config):
+        def configuration(cls, config, tests, stage, verbose):
             name = config['Name'] if 'Name' in config else type(cls).__name__
-            return (name, cls.startcfg(config), cls.stopcfg(config))
+            return (name, cls.startcfg(config, tests, stage, verbose), cls.stopcfg(config, tests, stage, verbose))
 
     #----------------------------------------------------------------------------------------------
     # Simulator configurator.
     #----------------------------------------------------------------------------------------------
     class Simulator:
         @classmethod
-        def command(cls, config):
-            paths = config['Paths'] if 'Paths' in config else ['.']
+        def command(cls, config, tests, stage, verbose):
+            paths = [stage] + config['Paths'] if 'Paths' in config else ['.']
             print(f"Searching for simulator components in: {paths}.")
 
             simexe = locatex(paths, "PAXSim")
@@ -78,19 +81,19 @@ class ProCfg:
             return simexe + " -c " + simcfg
 
         @classmethod
-        def startcfg(cls, config):
-            return (cls.command(config), 2)
+        def startcfg(cls, config, tests, stage, verbose):
+            return (cls.command(config, tests, stage, verbose), 2)
 
         #--- Stop configuration is a list of kill signals to try and the delay in seconds after kill
         @classmethod
-        def stopcfg(cls, config):
+        def stopcfg(cls, config, tests, stage, verbose):
             return ([10], 4)
 
         #--- Return configuration triplet consisting of name and start and stop configurations
         @classmethod
-        def configuration(cls, config):
+        def configuration(cls, config, tests, stage, verbose):
             name = config['Name'] if 'Name' in config else type(cls).__name__
-            return (name, cls.startcfg(config), cls.stopcfg(config))
+            return (name, cls.startcfg(config, tests, stage, verbose), cls.stopcfg(config, tests, stage, verbose))
 
     #----------------------------------------------------------------------------------------------
     #--- List of names and start and stop configuration triplets for every configured process
@@ -99,12 +102,12 @@ class ProCfg:
         triplets = []
         for key, val in self.config.items():
             if key == "Simulator":
-                triplets.append(self.Simulator.configuration(val))
+                triplets.append(self.Simulator.configuration(val, self.tests, self.stage, self.verbose))
             elif False:
                 # Process other well known processes
                 pass
             else:
-                triplets.append(self.Generic.configuration(val))
+                triplets.append(self.Generic.configuration(val, self.tests, self.stage, self.verbose))
 
         return triplets
 

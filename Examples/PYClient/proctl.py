@@ -16,7 +16,7 @@ class ProCtl:
     def __init__(self, config, tests, stage, verbose):
         self.verbose = verbose
 
-        self.configurations = ProCfg(config).configurations()
+        self.configurations = ProCfg(config, tests, stage, verbose).configurations()
 
     def start(self):
 
