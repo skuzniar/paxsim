@@ -7,7 +7,6 @@ import quickfix
 
 from datetime   import datetime
 from pathlib    import Path
-from contextlib import chdir
 
 def locate(paths, pattern):
     files = []
@@ -216,11 +215,10 @@ class FIXApp(quickfix.Application):
 
 def main(suite, location):
     try:
-        with chdir(location):
-            fixapp = FIXApp()
-            fixapp.start()
-            time.sleep(5)
-            fixapp.stop()
+        fixapp = FIXApp()
+        fixapp.start()
+        time.sleep(5)
+        fixapp.stop()
     except Exception as e:
         print("Exception occured while running", suite, ':', e)
 

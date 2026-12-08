@@ -4,7 +4,6 @@ import argparse
 import importlib.util
 
 from pathlib    import Path
-from contextlib import chdir
 
 class Record:
     def __init__(self, path, mdoc, fdoc):
@@ -53,9 +52,8 @@ class Loader:
 
 def main(suite, location):
     try:
-        with chdir(location):
-            loader = Loader()
-            loader.list()
+        loader = Loader()
+        loader.list()
     except Exception as e:
         print("Exception occured while running", suite, ':', e)
 

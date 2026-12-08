@@ -5,8 +5,6 @@ import glob
 import argparse
 import threading
 
-from contextlib import chdir
-
 class LogMon:
     def __init__(self, config, tests, stage, verbose):
         self.verbose = verbose
@@ -165,11 +163,10 @@ class LogMon:
 
 def main(suite, location):
     try:
-        with chdir(location):
-            logmon = LogMon(None)
-            logmon.start()
-            time.sleep(10)
-            logmon.stop()
+        logmon = LogMon(None)
+        logmon.start()
+        time.sleep(10)
+        logmon.stop()
     except Exception as e:
         print("LogMon - Exception occured while running", suite, ':', e)
 
