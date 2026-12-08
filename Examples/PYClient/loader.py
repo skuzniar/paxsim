@@ -13,7 +13,9 @@ class Record:
         self.fdoc = fdoc
 
 class Loader:
-    def __init__(self, config):
+    def __init__(self, config, verbose):
+        self.verbose = verbose
+
         self.config = config
         self.files  = []
         self.scan()

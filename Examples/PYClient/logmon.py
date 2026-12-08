@@ -8,7 +8,9 @@ import threading
 from contextlib import chdir
 
 class LogMon:
-    def __init__(self, config):
+    def __init__(self, config, verbose):
+        self.verbose = verbose
+
         cfg = config['LogMon'] if 'LogMon' in config else None
         if cfg:
             self.logs = glob.glob(os.getcwd() + '/' + '**/*.log', recursive=True)

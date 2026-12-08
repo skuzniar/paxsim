@@ -6,7 +6,7 @@ import json
 # Simulator controller. Connects to simulator control port and sends controller commands.
 #--------------------------------------------------------------------------------------------------
 class Control:
-    def __init__(self, config):
+    def __init__(self, config, verbose):
         cfg = config['SimCtl'] if 'SimCtl' in config else None
         if cfg:
             self.host = cfg["Host"]
@@ -16,6 +16,8 @@ class Control:
             self.host = None
             self.port = None
             self.sock = None
+
+        self.verbose = verbose
 
     def enabled(self):
         return self.host and self.port
@@ -41,7 +43,7 @@ class Control:
             self.sock.send(bytes(string + '\0', "utf-8"))
 
         response = self.sock.recv(1024)
-        if response:
+        if response and self.verbose:
             print(response.decode("utf-8"))
 
     def connected(self):

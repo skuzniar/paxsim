@@ -58,11 +58,11 @@ class TheApp:
         with chdir(location):
             print(f"TheApp - Running suite: {suite} @ {Path.cwd()}")
 
-            proctl = ProCtl(config)
-            simctl = SimCtl(config)
-            fixapp = FIXApp(config)
-            logmon = LogMon(config)
-            loader = Loader(config)
+            proctl = ProCtl(config, interactive)
+            simctl = SimCtl(config, interactive)
+            fixapp = FIXApp(config, interactive)
+            logmon = LogMon(config, interactive)
+            loader = Loader(config, interactive)
 
             try:
                 proctl.start()

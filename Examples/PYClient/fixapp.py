@@ -24,9 +24,10 @@ __SOH__ = chr(1)
 class FIXApp(quickfix.Application):
     """FIX App"""
 
-    def __init__(self, config):
+    def __init__(self, config, verbose):
         super().__init__()
-        self.config = config
+        self.config  = config
+        self.verbose = verbose
 
         self.sessionID = None
         self.UID = int(time.time())
@@ -77,7 +78,8 @@ class FIXApp(quickfix.Application):
             self.iqueue.append(quickfix.Message(message))
             msg = quickfix.Message(message)
             # if msg.getField(35) != "0" and msg.getField(35) != "1":
-            print(">>>", message.toString().replace(__SOH__, "|"))
+            if self.verbose:
+                print(">>>", message.toString().replace(__SOH__, "|"))
         finally:
             self.iqlock.release()
         return
@@ -89,7 +91,8 @@ class FIXApp(quickfix.Application):
         self.iqlock.acquire()
         try:
             self.iqueue.append(quickfix.Message(message))
-            print(">>>", message.toString().replace(__SOH__, "|"))
+            if self.verbose:
+                print(">>>", message.toString().replace(__SOH__, "|"))
         finally:
             self.iqlock.release()
         return
@@ -170,7 +173,8 @@ class FIXApp(quickfix.Application):
         trstime.setString(datetime.now().strftime("%Y%m%d-%H:%M:%S.%f")[:-3])
         msg.setField(trstime)
 
-        print("<<<", msg.toString().replace(__SOH__, "|"))
+        if self.verbose:
+            print("<<<", msg.toString().replace(__SOH__, "|"))
 
         quickfix.Session.sendToTarget(msg, self.sessionID)
 
