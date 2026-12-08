@@ -22,7 +22,7 @@ class ProCtl:
         self.sells = selectors.DefaultSelector()
 
         for (name, (command, timeout), stopcfg) in self.configurations:
-            print(f"Starting: {name} [{command}]")
+            print(f"ProCtl - Starting: {name} [{command}]")
 
             proc = subprocess.Popen(
                    command.split(),
@@ -36,7 +36,7 @@ class ProCtl:
             time.sleep(timeout)
 
             if proc.poll() is not None:
-                raise Exception(f"Process: {name} exited with error code: {proc.returncode}")
+                raise Exception(f"ProCtl - Process: {name} exited with error code: {proc.returncode}")
 
             os.set_blocking(proc.stdout.fileno(), False)
             self.procs.append((name, proc, stopcfg))
@@ -54,7 +54,7 @@ class ProCtl:
 
         self.sells.close()
         for (name, proc, (signals, timeout)) in self.procs:
-            print(f"Stopping: {name} pid={proc.pid}")
+            print(f"ProCtl - Stopping: {name} pid={proc.pid}")
 
             for sig in signals:
                 proc.send_signal(sig)
@@ -75,7 +75,7 @@ class ProCtl:
             '''
 
     def monitor(self):
-        print("Starting monitor run...")
+        print("ProCtl - Starting monitor run...")
         while self.run:
             events = self.sells.select(1)
             for key, mask in events:
@@ -91,7 +91,7 @@ class ProCtl:
                         print(proc.pid, errs)
                     self.procs.pop(0)
                     self.sells.unregister(proc.stdout)
-        print("Stopping monitor run...")
+        print("ProCtl - Stopping monitor run...")
 
 def main(config):
     try:
@@ -103,7 +103,7 @@ def main(config):
             time.sleep(10)
             proctl.stop()
     except Exception as e:
-        print("Exception occured while processing", config, ':', e)
+        print("ProCtl - Exception occured while processing", config, ':', e)
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description='Process control')

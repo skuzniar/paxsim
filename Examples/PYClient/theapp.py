@@ -14,7 +14,10 @@ from loader import Loader
 from runner import Runner
 
 class TheApp:
+    ME = 'TheApp'
+
     def __init__(self, root):
+        self.me = type(self).__name__
         self.loctuples = self.locations(root)
 
     def locations(self, root):
@@ -28,7 +31,7 @@ class TheApp:
         for f in root.rglob(pattern):
             if f.is_file():
                 files.append(str(f))
-        print("TheApp - files:", files)
+        print(f"TheApp - files: {files}")
 
         #--- Loctuples is a list of tuples each containing a suite name, its location and the config dictionary
         loctuples = list()
@@ -39,21 +42,21 @@ class TheApp:
                 name = data["Name"]
                 loctuples.append((name, path, data))
 
-        print("TheApp - loctuples:", loctuples)
+        print(f"TheApp - loctuples: {loctuples}")
         return loctuples
 
     # --- Test cases entry points
     def run(self, interactive):
         if len(self.loctuples) == 0:
-            print("Nothing to do. Exiting...")
+            print(f"TheApp - Nothing to do. Exiting...")
             return
 
         # Pretend we chose the suite to run
         suite, location, config = next(iter(self.loctuples))
-        print("Selected suite:", suite, "@:", location)
+        print(f"TheApp - Selected suite: {suite} @ {location}")
 
         with chdir(location):
-            print("Running suite:", suite, "@:", Path.cwd())
+            print(f"TheApp - Running suite: {suite} @ {Path.cwd()}")
 
             proctl = ProCtl(config)
             simctl = SimCtl(config)
@@ -73,7 +76,7 @@ class TheApp:
                     self.execute(loader, fixapp, simctl, logmon)
 
             except Exception as e:
-                print("Exception occured:", e)
+                print(f"TheApp - Exception occured: {e}")
 
             logmon.stop()
             fixapp.stop()
@@ -82,7 +85,7 @@ class TheApp:
 
     def execute(self, loader, fixapp, simctl, logmon):
         if not fixapp.waitForLogon():
-            print("Failed to logon, exiting...")
+            print(f"TheApp - Failed to logon, exiting...")
             return
 
         runner = Runner(fixapp, simctl, logmon)
@@ -90,7 +93,7 @@ class TheApp:
             try:
                 runner.run(loader.file(idx))
             except Exception as e:
-                print("Exception occured:", e, traceback.format_exc())
+                print(f"TheApp - Exception occured: {e} {traceback.format_exc()}")
                 #--- TODO - may choose to continue
                 break
 
@@ -103,7 +106,7 @@ class TheApp:
             print("q     - Quit.")
 
         if not fixapp.waitForLogon():
-            print("Failed to logon, exiting...")
+            print(f"TheApp - Failed to logon, exiting...")
             return
 
         runner = Runner(fixapp, simctl, logmon)
@@ -121,7 +124,7 @@ class TheApp:
                 continue
             if  opt == 's':
                 loader.scan()
-                print("Loaded {} test cases".format(loader.size()))
+                print(f"TheApp - Loaded {loader.size()} test cases")
                 continue
             if  opt == 'l':
                 loader.list()
@@ -139,10 +142,10 @@ class TheApp:
                         runner.run(loader.file(idx))
                         continue
                 except Exception as e:
-                    print("Exception occured:", e, traceback.format_exc())
+                    print(f"TheApp - Exception occured: {e} {traceback.format_exc()}")
                     continue
 
-                print("Invalid option:", opt)
+                print(f"TheApp - Invalid option: {opt}")
 
 def main(root, interactive):
     try:

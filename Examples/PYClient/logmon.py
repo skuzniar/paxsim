@@ -9,7 +9,11 @@ from contextlib import chdir
 
 class LogMon:
     def __init__(self, config):
-        self.config = config
+        cfg = config['LogMon'] if 'LogMon' in config else None
+        if cfg:
+            self.logs = glob.glob(os.getcwd() + '/' + '**/*.log', recursive=True)
+        else:
+            self.logs = []
 
         # List of files and their modification times
         self.files = []
@@ -23,11 +27,6 @@ class LogMon:
         self.errpath = []
         self.errmesg = None
 
-        #--- Find the log files the current location
-        self.logs = glob.glob(os.getcwd() + '/' + '**/*.log', recursive=True)
-        if len(self.logs) == 0:
-            print(f"LogMon: Unable to find any files to monitor.")
-
     def enabled(self):
         return len(self.logs) > 0
 
@@ -37,7 +36,7 @@ class LogMon:
             self.callback(file.readlines())
             self.files.append(file)
             self.times.append(0)
-            print("Opened:", log, file.fileno())
+            print("LogMon - Opened:", log, file.fileno())
 
         # Thread control
         self.run = True
@@ -46,7 +45,7 @@ class LogMon:
 
     def stop(self):
         for file in self.files:
-            print("Closed:", file.fileno())
+            print("LogMon - Closed:", file.fileno())
             file.close()
         self.run = False
 
@@ -54,7 +53,7 @@ class LogMon:
             self.thread.join()
 
     def monitor(self):
-        print("Starting monitor run...")
+        print("LogMon - Starting monitor run...")
         while self.run:
             for i, (f, t) in enumerate(zip(self.files, self.times)):
                 mt = self.modtime(f)
@@ -63,7 +62,7 @@ class LogMon:
                     self.callback(f.readlines())
                     self.times[i] = mt
             time.sleep(0.1)
-        print("Stopping monitor run...")
+        print("LogMon - Stopping monitor run...")
 
     def modtime(self, fileobj):
         info = os.fstat(fileobj.fileno())
@@ -170,7 +169,7 @@ def main(suite, location):
             time.sleep(10)
             logmon.stop()
     except Exception as e:
-        print("Exception occured while running", suite, ':', e)
+        print("LogMon - Exception occured while running", suite, ':', e)
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description='Log monitor')
