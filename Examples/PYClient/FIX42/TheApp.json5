@@ -10,14 +10,6 @@
             ]
         }
     },
-
-    ProCtl: {
-        Paths: [
-            "~/git/paxsim",
-            "~/dvlp/paxsim"
-        ]
-    },
-
     SimCtl: {
         Host: "localhost",
         Port: 7888
