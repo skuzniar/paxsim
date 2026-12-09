@@ -1,11 +1,12 @@
 import os
 import time
 import signal
-import json
 import argparse
 import subprocess
 import selectors
 import threading
+
+import json5 as json
 
 from procfg import ProCfg
 

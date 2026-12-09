@@ -1,6 +1,7 @@
 import socket
 import errno
-import json
+
+import json5 as json
 
 #--------------------------------------------------------------------------------------------------
 # Simulator controller. Connects to simulator control port and sends controller commands.

@@ -1,9 +1,10 @@
 import os
-import json
 import time
 import glob
 import argparse
 import threading
+
+import json5 as json
 
 class LogMon:
     def __init__(self, config, tests, stage, verbose):

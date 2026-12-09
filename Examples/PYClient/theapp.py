@@ -1,7 +1,8 @@
 import os
-import json
 import argparse
 import traceback
+
+import json5 as json
 
 from pathlib    import Path
 from contextlib import chdir

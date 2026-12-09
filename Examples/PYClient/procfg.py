@@ -1,7 +1,7 @@
 import os
-import time
-import json
 import argparse
+
+import json5 as json
 
 from pathlib    import Path
 
