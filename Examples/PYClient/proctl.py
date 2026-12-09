@@ -63,15 +63,15 @@ class ProCtl:
 
         self.sells.close()
         for (name, proc, (signals, timeout)) in self.procs:
-            print(f"ProCtl - Stopping: {name} pid: {proc.pid}")
-
             for sig in signals:
+                print(f"ProCtl - Signaling: {name} pid: {proc.pid} using signal: {sig}")
                 proc.send_signal(sig)
                 try:
                     proc.wait(timeout=timeout)
                     break
                 except subprocess.TimeoutExpired:
                     pass
+            print(f"ProCtl - Killing: {name} pid: {proc.pid}")
             proc.kill()
 
             '''
