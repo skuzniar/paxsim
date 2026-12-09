@@ -58,7 +58,7 @@ class ProCtl:
 
         self.sells.close()
         for (name, proc, (signals, timeout)) in self.procs:
-            print(f"ProCtl - Stopping: {name} pid={proc.pid}")
+            print(f"ProCtl - Stopping: {name} pid: {proc.pid}")
 
             for sig in signals:
                 proc.send_signal(sig)

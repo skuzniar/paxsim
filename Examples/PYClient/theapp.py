@@ -18,20 +18,17 @@ class TheApp:
     ME = 'TheApp'
 
     def __init__(self, tests, stage):
-        self.tests = tests
-        self.stage = stage
-        self.loctuples = self.locations(tests)
+        tests = Path(tests).expanduser()
+        stage = Path(stage).expanduser()
+        self.tests = tests if tests.is_absolute() else Path.cwd() / tests
+        self.stage = stage if stage.is_absolute() else Path.cwd() / stage
 
-    def locations(self, tests):
-        #--- Find the set of testable locations
-        root = Path(tests).expanduser()
-        if not root.is_absolute():
-            root = Path.cwd() / root
-        patterns = [type(self).__name__ + '.' + "json", type(self).__name__ + '.' + "json5"]
+        self.loctuples = self.locations()
 
+    def locations(self):
         files = []
-        for pattern in patterns:
-            for f in root.rglob(pattern):
+        for pattern in [type(self).__name__ + '.' + "json", type(self).__name__ + '.' + "json5"]:
+            for f in self.tests.rglob(pattern):
                 if f.is_file():
                     files.append(str(f))
         print(f"TheApp - files: {files}")
@@ -61,11 +58,11 @@ class TheApp:
         with chdir(location):
             print(f"TheApp - Running suite: {suite} @ {Path.cwd()}")
 
-            proctl = ProCtl(config, self.tests, self.stage, interactive)
-            simctl = SimCtl(config, self.tests, self.stage, interactive)
-            fixapp = FIXApp(config, self.tests, self.stage, interactive)
-            logmon = LogMon(config, self.tests, self.stage, interactive)
-            loader = Loader(config, self.tests, self.stage, interactive)
+            proctl = ProCtl(config, str(self.tests), str(self.stage), interactive)
+            simctl = SimCtl(config, str(self.tests), str(self.stage), interactive)
+            fixapp = FIXApp(config, str(self.tests), str(self.stage), interactive)
+            logmon = LogMon(config, str(self.tests), str(self.stage), interactive)
+            loader = Loader(config, str(self.tests), str(self.stage), interactive)
 
             try:
                 proctl.start()
