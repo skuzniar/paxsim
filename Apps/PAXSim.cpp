@@ -18,7 +18,7 @@ namespace {
 void
 usage(const char* program)
 {
-    std::cerr << "Usage: " << program << " [-h: help] [-i: interactive] -c config" << '\n';
+    std::cerr << "Usage: " << program << " [-h: help] -c config" << '\n';
 }
 } // namespace
 
@@ -32,7 +32,6 @@ main(int argc, char* argv[])
         return 1;
     }
 
-    bool                  interactive = false;
     std::filesystem::path cfgfile;
 
     int c = 0;
@@ -40,10 +39,6 @@ main(int argc, char* argv[])
         switch (c) {
             case 'c':
                 cfgfile = optarg;
-                break;
-            case 'i':
-                interactive = true;
-                ;
                 break;
             case 'h':
                 usage(argv[0]);
@@ -53,8 +48,6 @@ main(int argc, char* argv[])
                 return 1;
         }
     }
-
-    std::thread thread;
 
     try {
         // Create configuration object by parsing the file
@@ -97,31 +90,19 @@ main(int argc, char* argv[])
         const std::string& type = static_cast<std::string>(config["Application.Type"]);
 
         if (type == "FIX42") {
-            thread = std::thread([&]() { FIX::FIX42::run(config, iocontext); });
+            FIX::FIX42::run(config, iocontext);
         } else if (type == "OUCH50") {
-            thread = std::thread([&]() { OUCH::OUCH50::run(config, iocontext); });
+            OUCH::OUCH50::run(config, iocontext);
         } else if (type == "BOE2EQT") {
-            thread = std::thread([&]() { boe::boe2::run(config, iocontext); });
+            boe::boe2::run(config, iocontext);
         } else if (type == "BOE3EQT") {
-            thread = std::thread([&]() { boe::boe3::eqt::run(config, iocontext); });
+            boe::boe3::eqt::run(config, iocontext);
         } else {
             std::cerr << "Unknown 'Application.Type' property: " << type << '\n';
             return -1;
         }
 
-        if (interactive) {
-            char line[100];
-            do {
-                std::cout << "===> ";
-                std::cin.getline(line, 100);
-            } while (std::cin.clear(), line[0] != 'q');
-
-            iocontext.stop();
-        }
-
-        thread.join();
     } catch (const std::exception& e) {
-        thread.join();
         std::cerr << "Application failure: " << e.what() << '.' << '\n';
     }
 

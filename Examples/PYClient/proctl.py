@@ -30,6 +30,7 @@ class ProCtl:
 
             for key, val in environ.items():
                 os.environ[key] = val
+                print(f"ProCtl - Environment variable: {key}={os.environ.get(key)}")
 
             proc = subprocess.Popen(
                    command.split(),
@@ -40,10 +41,11 @@ class ProCtl:
                    text=True
             )
 
-            time.sleep(timeout)
-
-            if proc.poll() is not None:
+            try:
+                proc.wait(timeout=timeout)
                 raise Exception(f"ProCtl - Process: {name} exited with error code: {proc.returncode}")
+            except subprocess.TimeoutExpired:
+                pass
 
             os.set_blocking(proc.stdout.fileno(), False)
             self.procs.append((name, proc, stopcfg))

@@ -7,7 +7,10 @@
             Paths: [
                 "~/git/paxsim",
                 "~/dvlp/paxsim"
-            ]
+            ],
+            Environ: {
+                DAS_HOME: '.',
+            }
         }
     },
     SimCtl: {
