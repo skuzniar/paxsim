@@ -50,10 +50,15 @@ class ProCfg:
                 raise Exception(f"Unable to find required key: {key} in: {config}")
             return config[key]
 
-        #--- Start configuration is a pair of start command and the delay in seconds after start
+        @classmethod
+        def environ(cls, config, tests, stage, verbose):
+            key = "Environ"
+            return config[key] if key in config else {}
+
+        #--- Start configuration is a tuple of start command, environment variables and the delay in seconds after start
         @classmethod
         def startcfg(cls, config, tests, stage, verbose):
-            return (cls.command(config, tests, stage, verbose), 1)
+            return (cls.command(config, tests, stage, verbose), cls.environ(config, tests, stage, verbose), 1)
 
         #--- Stop configuration is a list of kill signals to try and the delay in seconds after kill
         @classmethod
@@ -82,15 +87,18 @@ class ProCfg:
             return simexe + " -c " + simcfg
 
         @classmethod
-        def startcfg(cls, config, tests, stage, verbose):
-            return (cls.command(config, tests, stage, verbose), 2)
+        def environ(cls, config, tests, stage, verbose):
+            key = "Environ"
+            return config[key] if key in config else {}
 
-        #--- Stop configuration is a list of kill signals to try and the delay in seconds after kill
+        @classmethod
+        def startcfg(cls, config, tests, stage, verbose):
+            return (cls.command(config, tests, stage, verbose), cls.environ(config, tests, stage, verbose), 2)
+
         @classmethod
         def stopcfg(cls, config, tests, stage, verbose):
             return ([10], 4)
 
-        #--- Return configuration triplet consisting of name and start and stop configurations
         @classmethod
         def configuration(cls, config, tests, stage, verbose):
             name = config['Name'] if 'Name' in config else type(cls).__name__

@@ -25,8 +25,11 @@ class ProCtl:
         self.procs = []
         self.sells = selectors.DefaultSelector()
 
-        for (name, (command, timeout), stopcfg) in self.configurations:
+        for (name, (command, environ, timeout), stopcfg) in self.configurations:
             print(f"ProCtl - Starting: {name} [{command}]")
+
+            for key, val in environ.items():
+                os.environ[key] = val
 
             proc = subprocess.Popen(
                    command.split(),
