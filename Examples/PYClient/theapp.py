@@ -15,9 +15,9 @@ from loader import Loader
 from runner import Runner
 
 class TheApp:
-    ME = 'TheApp'
+    def __init__(self, name, tests, stage):
+        self.name = name
 
-    def __init__(self, tests, stage):
         tests = Path(tests).expanduser()
         stage = Path(stage).expanduser()
         self.tests = tests if tests.is_absolute() else Path.cwd() / tests
@@ -27,11 +27,11 @@ class TheApp:
 
     def locations(self):
         files = []
-        for pattern in [type(self).__name__ + '.' + "json", type(self).__name__ + '.' + "json5"]:
+        for pattern in [self.name + '.' + "json", self.name + '.' + "json5"]:
             for f in self.tests.rglob(pattern):
                 if f.is_file():
                     files.append(str(f))
-        print(f"TheApp - files: {files}")
+        print(f"{self.name} - files: {files}")
 
         #--- Loctuples is a list of tuples each containing a suite name, its location and the config dictionary
         loctuples = list()
@@ -42,21 +42,21 @@ class TheApp:
                 name = data["Name"]
                 loctuples.append((name, path, data))
 
-        print(f"TheApp - loctuples: {loctuples}")
+        print(f"{self.name} - loctuples: {loctuples}")
         return loctuples
 
     # --- Test cases entry points
     def run(self, interactive):
         if len(self.loctuples) == 0:
-            print(f"TheApp - Nothing to do. Exiting...")
+            print(f"{self.name} - Nothing to do. Exiting...")
             return
 
         # Pretend we chose the suite to run
         suite, location, config = next(iter(self.loctuples))
-        print(f"TheApp - Selected suite: {suite} @ {location}")
+        print(f"{self.name} - Selected suite: {suite} @ {location}")
 
         with chdir(location):
-            print(f"TheApp - Running suite: {suite} @ {Path.cwd()}")
+            print(f"{self.name} - Running suite: {suite} @ {Path.cwd()}")
 
             proctl = ProCtl(config, str(self.tests), str(self.stage), interactive)
             simctl = SimCtl(config, str(self.tests), str(self.stage), interactive)
@@ -76,7 +76,7 @@ class TheApp:
                     self.execute(loader, fixapp, simctl, logmon)
 
             except Exception as e:
-                print(f"TheApp - Exception occured: {e} {traceback.format_exc()}")
+                print(f"{self.name} - Exception occured: {e} {traceback.format_exc()}")
 
             logmon.stop()
             fixapp.stop()
@@ -85,7 +85,7 @@ class TheApp:
 
     def execute(self, loader, fixapp, simctl, logmon):
         if not fixapp.waitForLogon():
-            print(f"TheApp - Failed to logon, exiting...")
+            print(f"{self.name} - Failed to logon, exiting...")
             return
 
         runner = Runner(fixapp, simctl, logmon)
@@ -93,7 +93,7 @@ class TheApp:
             try:
                 runner.run(loader.file(idx))
             except Exception as e:
-                print(f"TheApp - Exception occured: {e} {traceback.format_exc()}")
+                print(f"{self.name} - Exception occured: {e} {traceback.format_exc()}")
                 #--- TODO - may choose to continue
                 break
 
@@ -106,7 +106,7 @@ class TheApp:
             print("q     - Quit.")
 
         if not fixapp.waitForLogon():
-            print(f"TheApp - Failed to logon, exiting...")
+            print(f"{self.name} - Failed to logon, exiting...")
             return
 
         runner = Runner(fixapp, simctl, logmon)
@@ -124,7 +124,7 @@ class TheApp:
                 continue
             if  opt == 's':
                 loader.scan()
-                print(f"TheApp - Loaded {loader.size()} test cases")
+                print(f"{self.name} - Loaded {loader.size()} test cases")
                 continue
             if  opt == 'l':
                 loader.list()
@@ -142,24 +142,25 @@ class TheApp:
                         runner.run(loader.file(idx))
                         continue
                 except Exception as e:
-                    print(f"TheApp - Exception occured: {e} {traceback.format_exc()}")
+                    print(f"{self.name} - Exception occured: {e} {traceback.format_exc()}")
                     continue
 
-                print(f"TheApp - Invalid option: {opt}")
+                print(f"{self.name} - Invalid option: {opt}")
 
-def main(tests, stage, interactive):
+def main(name, tests, stage, interactive):
     try:
-        theapp = TheApp(tests, stage)
+        theapp = TheApp(name, tests, stage)
         theapp.run(interactive)
     except Exception as e:
         print(f"TheApp - Exception occured: {e} {traceback.format_exc()}")
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description='The App')
+    parser.add_argument('-n', '--name', type=str, default='TheApp', help='Application name')
     parser.add_argument('-t', '--tests', type=str, default='.', help='Root directory containing test suites')
     parser.add_argument('-s', '--stage', type=str, default='.', help='Staging directory containing executables')
     parser.add_argument('-i', '--interactive', help='Interactive mode', action='store_true')
     args = parser.parse_args()
-    print(f"tests: {args.tests} stage: {args.stage} Interactive: {args.interactive}")
-    main(args.tests, args.stage, args.interactive)
+    print(f"Tests: {args.tests} Stage: {args.stage} Interactive: {args.interactive}")
+    main(args.name, args.tests, args.stage, args.interactive)
 
