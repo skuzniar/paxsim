@@ -1,6 +1,7 @@
 import os
 import sys
 import argparse
+import traceback
 import importlib.util
 
 from pathlib    import Path
@@ -55,7 +56,7 @@ def main(suite, location):
         loader = Loader()
         loader.list()
     except Exception as e:
-        print("Exception occured while running", suite, ':', e)
+        print(f"Loader - Exception occured while running {suite}: {e} {traceback.format_exc()}")
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description='Loader')

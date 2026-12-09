@@ -27,12 +27,13 @@ class TheApp:
         root = Path(tests).expanduser()
         if not root.is_absolute():
             root = Path.cwd() / root
-        pattern = type(self).__name__ + '.' + "json"
+        patterns = [type(self).__name__ + '.' + "json", type(self).__name__ + '.' + "json5"]
 
         files = []
-        for f in root.rglob(pattern):
-            if f.is_file():
-                files.append(str(f))
+        for pattern in patterns:
+            for f in root.rglob(pattern):
+                if f.is_file():
+                    files.append(str(f))
         print(f"TheApp - files: {files}")
 
         #--- Loctuples is a list of tuples each containing a suite name, its location and the config dictionary
@@ -78,7 +79,7 @@ class TheApp:
                     self.execute(loader, fixapp, simctl, logmon)
 
             except Exception as e:
-                print(f"TheApp - Exception occured: {e}")
+                print(f"TheApp - Exception occured: {e} {traceback.format_exc()}")
 
             logmon.stop()
             fixapp.stop()
@@ -154,7 +155,7 @@ def main(tests, stage, interactive):
         theapp = TheApp(tests, stage)
         theapp.run(interactive)
     except Exception as e:
-        print("Exception occured:", e)
+        print(f"TheApp - Exception occured: {e} {traceback.format_exc()}")
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description='The App')

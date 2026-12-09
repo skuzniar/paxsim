@@ -1,5 +1,6 @@
 import os
 import argparse
+import traceback
 
 import json5 as json
 
@@ -118,7 +119,7 @@ def main(config):
             procfg = ProCfg(cfg)
             print(procfg.configurations())
     except Exception as e:
-        print("Exception occured while parsing", config, ':', e)
+        print(f"ProCfg - Exception occured while parsing config: {e} {traceback.format_exc()}")
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description='Process configuration')

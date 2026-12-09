@@ -2,6 +2,7 @@ import os
 import time
 import math
 import argparse
+import traceback
 import threading
 import quickfix
 
@@ -220,7 +221,7 @@ def main(suite, location):
         time.sleep(5)
         fixapp.stop()
     except Exception as e:
-        print("Exception occured while running", suite, ':', e)
+        print(f"FIXApp - Exception occured while running {suite}: {e} {traceback.format_exc()}")
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description='FIXApp')

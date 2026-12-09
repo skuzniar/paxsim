@@ -2,6 +2,7 @@ import os
 import time
 import glob
 import argparse
+import traceback
 import threading
 
 import json5 as json
@@ -169,7 +170,7 @@ def main(suite, location):
         time.sleep(10)
         logmon.stop()
     except Exception as e:
-        print("LogMon - Exception occured while running", suite, ':', e)
+        print(f"LogMon - Exception occured while running {suite}: {e} {traceback.format_exc()}")
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description='Log monitor')

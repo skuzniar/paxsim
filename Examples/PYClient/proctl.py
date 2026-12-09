@@ -2,6 +2,7 @@ import os
 import time
 import signal
 import argparse
+import traceback
 import subprocess
 import selectors
 import threading
@@ -106,7 +107,7 @@ def main(config):
             time.sleep(10)
             proctl.stop()
     except Exception as e:
-        print("ProCtl - Exception occured while processing", config, ':', e)
+        print(f"ProCtl - Exception occured while processing config: {e} {traceback.format_exc()}")
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description='Process control')
