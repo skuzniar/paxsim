@@ -72,7 +72,7 @@ class ProCfg:
     class Simulator:
         @classmethod
         def command(cls, config, tests, stage, verbose):
-            paths = [stage] + config['Paths'] if 'Paths' in config else ['.']
+            paths = [stage] + (config['Paths'] if 'Paths' in config else ['.'])
             print(f"Searching for simulator components in: {paths}.")
 
             simexe = locatex(paths, "PAXSim")
