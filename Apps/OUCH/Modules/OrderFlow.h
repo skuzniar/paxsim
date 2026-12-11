@@ -75,11 +75,11 @@ private:
             auto o = m_factory.order(msg);
             if (m_orderbook.orders.insert(o).second) {
                 m_session.iSequence(msg.userRefNum + 1);
-                //
+
                 // Every so often send Order Pending first
                 static std::size_t count = 0;
                 if (++count % 3 == 0) {
-                    return next.put(m_factory.pending(msg, o));
+                    next.put(m_factory.pending(msg, o));
                 }
                 return next.put(m_factory.accept(msg, o));
             }
@@ -113,7 +113,7 @@ private:
                 // Every so often send Replace Pending first
                 static std::size_t count = 0;
                 if (++count % 3 == 0) {
-                    return next.put(m_factory.pending(msg, o));
+                    next.put(m_factory.pending(msg, o));
                 }
                 return next.put(m_factory.accept(msg, o));
             }
@@ -139,7 +139,7 @@ private:
         // Every so often send Cancel Pending first
         static std::size_t count = 0;
         if (++count % 3 == 0) {
-            return next.put(m_factory.pending(msg, *itr));
+            next.put(m_factory.pending(msg, *itr));
         }
         auto ret = next.put(m_factory.accept(msg, *itr));
         idx.erase(itr);
