@@ -17,6 +17,7 @@
 #include "OUCH/OUCH50/ReplaceOrder.h"
 #include "OUCH/OUCH50/CancelOrder.h"
 
+#include "OUCH/OUCH50/OrderPending.h"
 #include "OUCH/OUCH50/OrderAccepted.h"
 #include "OUCH/OUCH50/OrderRejected.h"
 
@@ -146,6 +147,19 @@ public:
     {
         int quantity = static_cast<int>(config["Quantity"]);
         return msg.quantity == quantity;
+    }
+
+    auto pending(const EnterOrder& msg, const Order& order)
+    {
+        OrderPending omsg;
+
+        omsg.timestamp  = Timestamp::now();
+        omsg.userRefNum = msg.userRefNum;
+        omsg.reason     = OrderPending::Reason::SystemProcessing;
+
+        log << level::debug << oflow << '[' << omsg << ']' << std::endl;
+
+        return omsg;
     }
 
     auto accept(const EnterOrder& msg, const Order& order)

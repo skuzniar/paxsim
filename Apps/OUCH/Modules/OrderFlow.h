@@ -75,6 +75,12 @@ private:
             auto o = m_factory.order(msg);
             if (m_orderbook.orders.insert(o).second) {
                 m_session.iSequence(msg.userRefNum + 1);
+                //
+                // Every so often send Order Pending first
+                static std::size_t count = 0;
+                if (++count % 3 == 0) {
+                    return next.put(m_factory.pending(msg, o));
+                }
                 return next.put(m_factory.accept(msg, o));
             }
             log << level::error << ts << here << ' ' << "Unable to enter order with client order ID: " << Factory::clordID(msg) << std::endl;
