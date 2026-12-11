@@ -103,6 +103,12 @@ private:
             idx.erase(itr);
             if (m_orderbook.orders.insert(o).second) {
                 m_session.iSequence(msg.newUserRefNum + 1);
+
+                // Every so often send Replace Pending first
+                static std::size_t count = 0;
+                if (++count % 3 == 0) {
+                    return next.put(m_factory.pending(msg, o));
+                }
                 return next.put(m_factory.accept(msg, o));
             }
         }
@@ -123,6 +129,12 @@ private:
         }
 
         itr->status(Order::Status::Canceled);
+
+        // Every so often send Cancel Pending first
+        static std::size_t count = 0;
+        if (++count % 3 == 0) {
+            return next.put(m_factory.pending(msg, *itr));
+        }
         auto ret = next.put(m_factory.accept(msg, *itr));
         idx.erase(itr);
 

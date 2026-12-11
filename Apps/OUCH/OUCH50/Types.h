@@ -801,10 +801,12 @@ enum class DEAIndicator : uint8_t
 
 enum class Display : uint8_t
 {
-    Displayed   = 'Y',
-    Hidden      = 'N',
-    Auction     = 'A',
-    NordicAtMid = 'M',
+    Displayed              = 'Y',
+    Hidden                 = 'N',
+    Auction                = 'A',
+    NordicAtMid            = 'M',
+    PureStream             = 'S',
+    AuctionVolumeDiscovery = 'V',
 };
 
 enum class LiquidityProvisionIndicator : uint8_t
@@ -836,23 +838,6 @@ enum class OrderCondition : uint8_t
     DarkLitSweep       = 'Q',
     TradeNow           = 'T',
 };
-
-enum class PendingReason : uint8_t
-{
-    CompletionOfAuctionOfDemand = 'A',
-};
-
-inline [[cppgen::auto]] std::ostream&
-operator<<(std::ostream& s, PendingReason o)
-{
-    switch (o) {
-            // clang-format off
-        case PendingReason::CompletionOfAuctionOfDemand: s << "'A'(CompletionOfAuctionOfDemand)"; break;
-        default: s << std::to_string(static_cast<std::underlying_type_t<PendingReason>>(o)) + "(Invalid PendingReason)"; break;
-            // clang-format on
-    };
-    return s;
-}
 
 #pragma pack(1)
 struct RejectReason
@@ -978,6 +963,27 @@ operator<<(std::ostream& s, Market o)
         case Market::SPSD:      s << "48(SPSD)";       break;
         case Market::Undefined: s << "255(Undefined)"; break;
         default: s << std::to_string(static_cast<std::underlying_type_t<Market>>(o)) + "(Invalid Market)"; break;
+            // clang-format on
+    };
+    return s;
+}
+
+enum class BenchmarkOrReferencePriceIndicator : uint8_t
+{
+    BenchmarkTrade                     = 'B',
+    ReferencePriceTrade                = 'S',
+    NotBenchmarkNorReferencePriceTrade = '-',
+};
+
+inline [[cppgen::auto]] std::ostream&
+operator<<(std::ostream& s, BenchmarkOrReferencePriceIndicator o)
+{
+    switch (o) {
+            // clang-format off
+        case BenchmarkOrReferencePriceIndicator::BenchmarkTrade:                     s << "'B'(BenchmarkTrade)";                     break;
+        case BenchmarkOrReferencePriceIndicator::ReferencePriceTrade:                s << "'S'(ReferencePriceTrade)";                break;
+        case BenchmarkOrReferencePriceIndicator::NotBenchmarkNorReferencePriceTrade: s << "'-'(NotBenchmarkNorReferencePriceTrade)"; break;
+        default: s << std::to_string(static_cast<std::underlying_type_t<BenchmarkOrReferencePriceIndicator>>(o)) + "(Invalid BenchmarkOrReferencePriceIndicator)"; break;
             // clang-format on
     };
     return s;

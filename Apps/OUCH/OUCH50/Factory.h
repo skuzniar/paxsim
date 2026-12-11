@@ -20,8 +20,10 @@
 #include "OUCH/OUCH50/OrderAccepted.h"
 #include "OUCH/OUCH50/OrderRejected.h"
 
+#include "OUCH/OUCH50/ReplacePending.h"
 #include "OUCH/OUCH50/OrderReplaced.h"
 
+#include "OUCH/OUCH50/CancelPending.h"
 #include "OUCH/OUCH50/OrderCancelled.h"
 #include "OUCH/OUCH50/CancelRejected.h"
 
@@ -219,6 +221,20 @@ public:
         return order.quantity() == quantity;
     }
 
+    auto pending(const ReplaceOrder& msg, const Order& order)
+    {
+        ReplacePending omsg;
+
+        omsg.timestamp      = Timestamp::now();
+        omsg.origUserRefNum = msg.origUserRefNum;
+        omsg.userRefNum     = msg.newUserRefNum;
+        omsg.reason         = ReplacePending::Reason::SystemProcessing;
+
+        log << level::debug << oflow << '[' << omsg << ']' << std::endl;
+
+        return omsg;
+    }
+
     auto accept(const ReplaceOrder& msg, const Order& order)
     {
         OrderReplaced omsg;
@@ -273,6 +289,19 @@ public:
     static auto clordID(const CancelOrder& msg)
     {
         return msg.userRefNum;
+    }
+
+    auto pending(const CancelOrder& msg, const Order& order)
+    {
+        CancelPending omsg;
+
+        omsg.timestamp  = Timestamp::now();
+        omsg.userRefNum = order.clordID();
+        omsg.reason     = CancelPending::Reason::SystemProcessing;
+
+        log << level::debug << oflow << '[' << omsg << ']' << std::endl;
+
+        return omsg;
     }
 
     auto accept(const CancelOrder& msg, const Order& order)
