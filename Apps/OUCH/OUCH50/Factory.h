@@ -405,7 +405,7 @@ public:
         return fill.quantity() == quantity && fill.price() == price;
     }
 
-    auto report(const Fill& fill, const Order& order)
+    auto report(const Fill& fill, const Order& order, const Config& cfg)
     {
         OrderExecuted omsg;
 

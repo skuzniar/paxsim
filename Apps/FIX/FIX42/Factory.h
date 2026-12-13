@@ -465,7 +465,7 @@ public:
         return fill.quantity() == quantity && fill.price() == price;
     }
 
-    OMessage report(const Fill& fill, const Order& o)
+    OMessage report(const Fill& fill, const Order& o, const Config& cfg)
     {
         log << level::trace << oflow << here << std::endl;
         auto omsg = make(msg_type::ExecutionReport);

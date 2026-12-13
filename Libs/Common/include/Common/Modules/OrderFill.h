@@ -80,18 +80,18 @@ private:
     }
 
     template<typename Next>
-    void fill(const Order& order, const Config& fill, Next& next)
+    void fill(const Order& order, const Config& cfg, Next& next)
     {
-        log << level::trace << ts << ' ' << here << ' ' << fill << std::endl;
-        Fill f = Fill(order, static_cast<int>(fill["Quantity"]), static_cast<double>(fill["Price"]));
-        log << level::debug << ts << here << ' ' << f << std::endl;
+        log << level::trace << ts << ' ' << here << ' ' << cfg << std::endl;
+        Fill fill = Fill(order, static_cast<int>(cfg["Quantity"]), static_cast<double>(cfg["Price"]));
+        log << level::debug << ts << here << ' ' << fill << std::endl;
         auto [cumqty, avgprx] = m_fillsbook.cumulative(order.orderID());
-        if (order.quantity() - cumqty >= f.quantity()) {
-            if (!m_fillsbook.fills.insert(f).second) {
+        if (order.quantity() - cumqty >= fill.quantity()) {
+            if (!m_fillsbook.fills.insert(fill).second) {
                 log << level::error << ts << here << ' ' << "Unable to record the execution for order: " << order.clordID() << std::endl;
                 return;
             }
-            next.put(m_factory.report(f, order));
+            next.put(m_factory.report(fill, order, cfg));
         }
     }
 
