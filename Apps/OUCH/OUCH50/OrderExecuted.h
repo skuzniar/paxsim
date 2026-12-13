@@ -23,7 +23,7 @@ struct OrderExecuted
     AlgoIndicator                      algoIndicator;
     LiquidityAttributes                liquidityAttributes;
     Market                             lastMarket;
-    BenchmarkOrReferencePriceIndicator benchmarkOrReferencePriceIndicator;
+    BenchmarkOrReferencePriceIndicator benchmarkOrReferencePriceIndicator = BenchmarkOrReferencePriceIndicator::NotBenchmarkNorReferencePriceTrade;
 };
 #pragma pack()
 

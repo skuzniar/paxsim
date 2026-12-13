@@ -405,7 +405,7 @@ public:
         return fill.quantity() == quantity && fill.price() == price;
     }
 
-    auto report(const Fill& fill, const Order& order, const Config& cfg)
+    auto report(const Fill& fill, const Order& order, const Config& config)
     {
         OrderExecuted omsg;
 
@@ -422,6 +422,16 @@ public:
         omsg.liquidityAttributes =
             LiquidityAttributes(LiquidityIndicator::Auction, LiquidityInternalized::Internalized, LiquidityTopOfBook::TopOfBook, LiquiditySelfTrade::SelfTrade);
         omsg.lastMarket = Market::DHEL;
+
+        if (auto [present, indicator] = config("Indicator"); present) {
+            auto ind = static_cast<std::string>(indicator);
+            if (ind == "Benchmark") {
+                omsg.benchmarkOrReferencePriceIndicator = BenchmarkOrReferencePriceIndicator::BenchmarkTrade;
+            }
+            if (ind == "Reference") {
+                omsg.benchmarkOrReferencePriceIndicator = BenchmarkOrReferencePriceIndicator::ReferencePriceTrade;
+            }
+        }
 
         log << level::debug << oflow << '[' << omsg << ']' << std::endl;
 
