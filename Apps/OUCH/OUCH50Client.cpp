@@ -12,12 +12,15 @@
 #include "Modules/Initiator.h"
 #include "Modules/Writer.h"
 
+#include "Common/Params/Session.h"
+
 namespace OUCH::OUCH50 {
 
 struct Client
 {
-    // Context is an aggregate of context classes. Not strictly needed here since we only have one context.
-    using Context = PaxSim::Core::Aggregate<Context::Session>;
+
+    // Context is an aggregate of context classes. Here just Session parameters and context
+    using Context = PaxSim::Core::Aggregate<Common::Params::Session, Context::Session>;
 
     using Parser    = OUCH::Modules::Parser<OUCH::OUCH50::Factory>;
     using Writer    = OUCH::Modules::Writer<OUCH::OUCH50::Factory>;

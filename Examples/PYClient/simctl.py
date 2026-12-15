@@ -56,11 +56,14 @@ class Control:
                 return False
             raise  # Re-raise unexpected errors   
 
+    #----------------------------------------------------------------------------------------------
     # Convenience classes and static methods to simplify constructing controller commands.
+    #----------------------------------------------------------------------------------------------
     @classmethod
     def form(cls, name, selector, qualifier=None):
         return {name:[{"Selector":selector, "Qualifier":qualifier}]} if qualifier else {name:[{"Selector":{}, "Qualifier":selector}]}
 
+    #--- Administrative commands the deal with thr context
     class Admin:
         @classmethod
         def wrap(cls, name, command):
@@ -73,6 +76,32 @@ class Control:
         def Clear(cls, qualifier=None):
             return cls.wrap("Clear", qualifier if qualifier else {})
 
+    #--- Session commands
+    class Session:
+        @classmethod
+        def wrap(cls, name, selector, qualifier=None):
+            ret = Control.form(name, selector, qualifier)
+            for n in reversed(cls.__qualname__.split('.')):
+                ret = {n: ret}
+            return ret
+
+        @classmethod
+        def Shutdown(cls, selector, qualifier=None):
+            return cls.wrap("Shutdown", selector, qualifier)
+
+        class Reject:
+            @classmethod
+            def wrap(cls, name, selector, qualifier=None):
+                ret = Control.form(name, selector, qualifier)
+                for n in reversed(cls.__qualname__.split('.')):
+                    ret = {n: ret}
+                return ret
+
+            @classmethod
+            def Login(cls, selector, qualifier=None):
+                return cls.wrap("Login", selector, qualifier)
+
+    #--- Order flow and order store commands
     class Order:
         @classmethod
         def wrap(cls, name, selector, qualifier=None):
@@ -81,7 +110,6 @@ class Control:
                 ret = {n: ret}
             return ret
 
-        #--- Reject incoming order messages
         class Reject:
             @classmethod
             def wrap(cls, name, selector, qualifier=None):
@@ -110,6 +138,7 @@ class Control:
         def Fill(cls, selector, qualifier=None):
             return cls.wrap("Fill", selector, qualifier)
 
+    #--- Fill commands
     class Fill:
         @classmethod
         def wrap(cls, name, selector, qualifier=None):

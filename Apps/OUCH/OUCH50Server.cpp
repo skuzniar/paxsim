@@ -24,6 +24,7 @@
 
 #include "OUCH50/Factory.h"
 
+#include "Common/Params/Session.h"
 #include "Common/Params/OrderReject.h"
 #include "Common/Params/OrderCancel.h"
 #include "Common/Params/OrderFill.h"
@@ -36,7 +37,8 @@ namespace OUCH::OUCH50 {
 struct Server
 {
     // Params is an aggregate of parameter classes.
-    using Params = Aggregate<Common::Params::OrderReject, Common::Params::OrderFill, Common::Params::OrderCancel, Common::Params::FillCancel>;
+    using Params =
+        Aggregate<Common::Params::Session, Common::Params::OrderReject, Common::Params::OrderFill, Common::Params::OrderCancel, Common::Params::FillCancel>;
 
     // Books is an aggregate of various storage classes
     using Books = Aggregate<Context::OrderBook, Context::FillsBook>;

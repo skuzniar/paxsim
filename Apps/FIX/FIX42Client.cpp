@@ -12,12 +12,14 @@
 #include "Modules/Initiator.h"
 #include "Modules/Writer.h"
 
+#include "Common/Params/Session.h"
+
 namespace FIX::FIX42 {
 
 struct Client
 {
     // Context is an aggregate of context classes. Not strictly needed here since we only have one context.
-    using Context = PaxSim::Core::Aggregate<Context::Session, Context::FillsBook>;
+    using Context = PaxSim::Core::Aggregate<Common::Params::Session, Context::Session, Context::FillsBook>;
 
     using Parser    = FIX::Modules::Parser<FIX::FIX42::Factory>;
     using Writer    = FIX::Modules::Writer<FIX::FIX42::Factory>;

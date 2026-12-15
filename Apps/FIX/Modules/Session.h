@@ -3,6 +3,7 @@
 
 #include "PaxSim/Core/Streamlog.h"
 
+#include "Common/Params/Session.h"
 #include "Common/Config.h"
 
 #include "FIX/Context/Session.h"
@@ -20,6 +21,7 @@ template<typename Factory>
 class Session
 {
     using Config = Common::Config;
+    using Params = Common::Params::Session;
 
 public:
     using State = Context::Session::State;
@@ -31,6 +33,7 @@ public:
     template<typename Context>
     explicit Session(Context& context)
       : m_context(context)
+      , m_params(context)
       , m_factory(context)
     {
         m_context.state(State::LogonWait);
@@ -39,6 +42,7 @@ public:
     template<typename Config, typename Context>
     Session(const Config&, Context& context)
       : m_context(context)
+      , m_params(context)
       , m_factory(context)
     {
         m_context.state(State::LogonWait);
@@ -142,6 +146,13 @@ private:
         }
 
         if (m_context.state() == State::LogonWait) {
+            auto logon = Logon(msg);
+            for (const auto& [selector, qualifier] : m_params.login) {
+                if (selector.empty() || m_factory.matches(logon, selector)) {
+                    next.put(m_factory.reject(logon, qualifier));
+                    return false;
+                }
+            }
             next.put(m_factory.logon());
         }
 
@@ -166,6 +177,7 @@ private:
 
 private:
     Context::Session& m_context;
+    Params&           m_params;
     Factory           m_factory;
 };
 

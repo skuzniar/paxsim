@@ -25,6 +25,7 @@
 
 #include "FIX42/Factory.h"
 
+#include "Common/Params/Session.h"
 #include "Common/Params/OrderReject.h"
 #include "Common/Params/OrderCancel.h"
 #include "Common/Params/OrderFill.h"
@@ -36,8 +37,12 @@ namespace FIX::FIX42 {
 struct Server
 {
     // Params is an aggregate of parameter classes.
-    using Params =
-        Aggregate<Common::Params::OrderReject, Common::Params::OrderFill, Common::Params::OrderCancel, Common::Params::FillCancel, Common::Params::FillCorrect>;
+    using Params = Aggregate<Common::Params::Session,
+                             Common::Params::OrderReject,
+                             Common::Params::OrderFill,
+                             Common::Params::OrderCancel,
+                             Common::Params::FillCancel,
+                             Common::Params::FillCorrect>;
 
     // Books is an aggregate of various storage classes
     using Books = Aggregate<Context::OrderBook, Context::FillsBook>;

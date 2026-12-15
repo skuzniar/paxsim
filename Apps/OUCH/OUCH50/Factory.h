@@ -131,6 +131,28 @@ public:
     }
 
     //-----------------------------------------------------------------------------------------------------------------
+    // Logon Request handling
+    //-----------------------------------------------------------------------------------------------------------------
+    static bool matches(const LoginRequest& msg, const Config& config)
+    {
+        return true;
+    }
+
+    auto reject(const LoginRequest& msg, const Config& params)
+    {
+        log << level::trace << ts << ' ' << here << ' ' << '[' << msg << ']' << std::endl;
+        LoginRejected omsg;
+
+        int reason = static_cast<int>(params["Reason"]);
+
+        omsg.rejectReasonCode = static_cast<LoginRejected::RejectCode>(reason);
+
+        log << level::debug << oflow << '[' << omsg << ']' << std::endl;
+
+        return omsg;
+    }
+
+    //-----------------------------------------------------------------------------------------------------------------
     // Enter Order handling
     //-----------------------------------------------------------------------------------------------------------------
     static auto clordID(const EnterOrder& msg)

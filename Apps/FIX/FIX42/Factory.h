@@ -115,6 +115,29 @@ public:
     }
 
     //-----------------------------------------------------------------------------------------------------------------
+    // Logon Request handling
+    //-----------------------------------------------------------------------------------------------------------------
+    static bool matches(const Logon& msg, const Config& config)
+    {
+        return true;
+    }
+
+    auto reject(const Logon& msg, const Config& params)
+    {
+        log << level::trace << ts << ' ' << here << ' ' << '[' << msg << ']' << std::endl;
+
+        auto omsg = make(msg_type::Reject);
+
+        auto reason = static_cast<std::string>(params["Reason"]);
+
+        omsg.push_back_string(tag::RefSeqNum, msg[tag::MsgSeqNum]);
+        omsg.push_back_string(tag::Text, reason);
+
+        log << level::debug << ctlmark << '[' << omsg << ']' << std::endl;
+        return omsg.commit();
+    }
+
+    //-----------------------------------------------------------------------------------------------------------------
     // Enter Order handling
     //-----------------------------------------------------------------------------------------------------------------
     struct NewOrderSingle : public IMessage
