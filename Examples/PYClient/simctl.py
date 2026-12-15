@@ -135,6 +135,10 @@ class Control:
             return cls.wrap("Cancel", selector, qualifier)
 
         @classmethod
+        def Restate(cls, selector, qualifier=None):
+            return cls.wrap("Restate", selector, qualifier)
+
+        @classmethod
         def Fill(cls, selector, qualifier=None):
             return cls.wrap("Fill", selector, qualifier)
 
