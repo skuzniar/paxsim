@@ -480,7 +480,12 @@ public:
         omsg.algoIndicator       = AlgoIndicator::Algo;
         omsg.liquidityAttributes =
             LiquidityAttributes(LiquidityIndicator::Auction, LiquidityInternalized::Internalized, LiquidityTopOfBook::TopOfBook, LiquiditySelfTrade::SelfTrade);
-        omsg.lastMarket = Market::DHEL;
+
+        if (auto [present, market] = config("LastMarket"); present) {
+            omsg.lastMarket = static_cast<Market>(static_cast<int>(market));
+        } else {
+            omsg.lastMarket = Market::DHEL;
+        }
 
         if (auto [present, indicator] = config("Indicator"); present) {
             auto ind = static_cast<std::string>(indicator);
