@@ -28,6 +28,8 @@
 #include "OUCH/OUCH50/OrderCancelled.h"
 #include "OUCH/OUCH50/CancelRejected.h"
 
+#include "OUCH/OUCH50/OrderRestated.h"
+#include "OUCH/OUCH50/RefreshRequest.h"
 #include "OUCH/OUCH50/OrderExecuted.h"
 #include "OUCH/OUCH50/TradeBroken.h"
 
@@ -410,6 +412,41 @@ public:
         omsg.userRefNum        = order.clordID();
         omsg.decrementQuantity = 0;
         omsg.reason            = OrderCancelled::CancelReason::UserRequested;
+
+        log << level::debug << oflow << '[' << omsg << ']' << std::endl;
+
+        return omsg;
+    }
+
+    //-----------------------------------------------------------------------------------------------------------------
+    // Order State handling
+    //-----------------------------------------------------------------------------------------------------------------
+    auto restate(const Order& order, const Config& params)
+    {
+        OrderRestated omsg;
+
+        omsg.timestamp  = Timestamp::now();
+        omsg.userRefNum = order.clordID();
+
+        int reason = static_cast<int>(params["Reason"]);
+        // TODO proper enum casting
+        omsg.reason = OrderRestated::Reason::RefreshOfDisplay;
+
+        log << level::debug << oflow << '[' << omsg << ']' << std::endl;
+
+        return omsg;
+    }
+
+    auto refresh(const Order& order, const Config& params)
+    {
+        RefreshRequest omsg;
+
+        omsg.timestamp = Timestamp::now();
+        omsg.orderBook = order.clordID();
+
+        int reason = static_cast<int>(params["Reason"]);
+        // TODO proper enum casting
+        omsg.reason = RefreshRequest::Reason::PassiveMMO;
 
         log << level::debug << oflow << '[' << omsg << ']' << std::endl;
 

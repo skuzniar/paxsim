@@ -11,7 +11,7 @@
 #include "Modules/Session.h"
 #include "Modules/OrderFlow.h"
 #include "Modules/OrderReject.h"
-#include "Modules/OrderRestate.h"
+#include "Modules/OrderState.h"
 #include "Modules/OrderFill.h"
 #include "Modules/OrderCancel.h"
 #include "Modules/OrderCancelOnDisconnect.h"
@@ -27,7 +27,7 @@
 
 #include "Common/Params/Session.h"
 #include "Common/Params/OrderReject.h"
-#include "Common/Params/OrderRestate.h"
+#include "Common/Params/OrderState.h"
 #include "Common/Params/OrderFill.h"
 #include "Common/Params/OrderCancel.h"
 #include "Common/Params/FillCancel.h"
@@ -41,7 +41,7 @@ struct Server
     // Params is an aggregate of parameter classes.
     using Params = Aggregate<Common::Params::Session,
                              Common::Params::OrderReject,
-                             Common::Params::OrderRestate,
+                             Common::Params::OrderState,
                              Common::Params::OrderFill,
                              Common::Params::OrderCancel,
                              Common::Params::FillCancel>;
@@ -56,7 +56,7 @@ struct Server
     using Session                 = OUCH::Modules::Session<OUCH::OUCH50::Factory>;
     using OrderFlow               = OUCH::Modules::OrderFlow<OUCH::OUCH50::Factory>;
     using OrderReject             = OUCH::Modules::OrderReject<OUCH::OUCH50::Factory>;
-    using OrderRestate            = OUCH::Modules::OrderReject<OUCH::OUCH50::Factory>;
+    using OrderState              = OUCH::Modules::OrderState<OUCH::OUCH50::Factory>;
     using OrderFill               = OUCH::Modules::OrderFill<OUCH::OUCH50::Factory>;
     using OrderCancel             = OUCH::Modules::OrderCancel<OUCH::OUCH50::Factory>;
     using OrderCancelOnDisconnect = OUCH::Modules::OrderCancelOnDisconnect<OUCH::OUCH50::Factory>;
@@ -64,10 +64,10 @@ struct Server
     using Writer                  = OUCH::Modules::Writer<OUCH::OUCH50::Factory>;
 
     // Handler defines message processing pipeline
-    using Handler = PaxSim::Core::Pipeline<
-        Parser,
-        PaxSim::Core::Flareout<Session, OrderReject, OrderFlow, OrderCancelOnDisconnect, OrderCancel, OrderRestate, OrderFill, FillCancel>,
-        Writer>;
+    using Handler =
+        PaxSim::Core::Pipeline<Parser,
+                               PaxSim::Core::Flareout<Session, OrderReject, OrderFlow, OrderCancelOnDisconnect, OrderCancel, OrderState, OrderFill, FillCancel>,
+                               Writer>;
 
     using CtlParser = Common::Control::Parser;
     using CtlAdmin  = Common::Control::Admin<Params, Books>;
