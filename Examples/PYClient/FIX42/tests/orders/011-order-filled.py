@@ -116,3 +116,22 @@ def run(client, simctl):
     client.expect(
         {35: "8"}, {39: "4", 150: "4", 11: can.getField(11), 41: can.getField(41), 151: 5503}
     )
+
+    # -- Order with multiple fills
+    for i in range(1, 50):
+        simctl.send(simctl.Admin.Clear())
+
+        nor = util.fixmsg(util.new_order_header, util.new_order_body, __doc__, client)
+        nor.setField(fix.OrdType("2"))
+        nor.setField(fix.Price(48.20))
+        nor.setField(fix.Side("1"))
+        nor.setField(fix.OrderQty(1000))
+
+        simctl.send(simctl.Order.Fill([{"Quantity": i, "Price": 1.23}]))
+
+        client.send(nor)
+        client.expect_all([
+            ({35: "8"}, {39: "0", 150: "0", 11: nor.getField(11)}),
+            ({35: "8"}, {39: "1", 150: "1", 11: nor.getField(11), 31: 1.23, 32: i})
+            ])
+
