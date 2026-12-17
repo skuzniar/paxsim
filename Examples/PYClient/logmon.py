@@ -1,23 +1,35 @@
 import os
 import time
-import glob
 import argparse
 import traceback
 import threading
 
 import json5 as json
 
+from pathlib import Path
+
+# --- Locate set of files given a list of paths
+def locate(paths, patterns):
+    files = []
+    for p in paths:
+        p = Path(p).expanduser()
+        if not p.is_absolute():
+            p = Path.cwd() / p
+        for pattern in patterns:
+            for f in p.rglob(pattern):
+                if f.is_file():
+                    files.append(str(f))
+    return files
+
 class LogMon:
     def __init__(self, config, tests, stage, verbose):
         self.verbose = verbose
+        self.config = config["LogMon"] if "LogMon" in config else None
 
-        cfg = config['LogMon'] if 'LogMon' in config else None
-        if cfg:
-            self.logs = glob.glob(os.getcwd() + '/' + '**/*.log', recursive=True)
-        else:
-            self.logs = []
+        # List of log filenames
+        self.logs = []
 
-        # List of files and their modification times
+        # Lists of file descriptors and their modification times
         self.files = []
         self.times = []
 
@@ -30,11 +42,25 @@ class LogMon:
         self.errmesg = None
 
     def enabled(self):
-        return len(self.logs) > 0
+        return self.config is not None
+
+    def locate(self, seconds=10):
+        if self.config:
+            paths = self.config["Paths"] if "Paths" in self.config else []
+            names = self.config["Names"] if "Names" in self.config else []
+
+            self.logs = locate(paths, names)
+            while len(self.logs) != len(names) and seconds > 0:
+                self.logs = locate(paths, names)
+                seconds -= 1
+
+            if len(self.logs) != len(names):
+                raise Exception(f"Unable to locate: {names} in: {paths}.")
 
     def start(self):
+        self.locate()
         for log in self.logs:
-            file = open(log, 'r')
+            file = open(log, "r")
             self.callback(file.readlines())
             self.files.append(file)
             self.times.append(0)
@@ -51,7 +77,7 @@ class LogMon:
             file.close()
         self.run = False
 
-        if hasattr(self, 'thread'):
+        if hasattr(self, "thread"):
             self.thread.join()
 
     def monitor(self):
@@ -60,7 +86,7 @@ class LogMon:
             for i, (f, t) in enumerate(zip(self.files, self.times)):
                 mt = self.modtime(f)
                 if t < mt:
-                    #print("File changed:", f.fileno())
+                    # print("File changed:", f.fileno())
                     self.callback(f.readlines())
                     self.times[i] = mt
             time.sleep(0.1)
@@ -69,11 +95,11 @@ class LogMon:
     def modtime(self, fileobj):
         info = os.fstat(fileobj.fileno())
         return info.st_mtime
-    
+
     def callback(self, lines):
         with self.lqlock:
             for line in lines:
-                #print("------------:", len(self.lqueue), ' ', line)
+                # print("------------:", len(self.lqueue), ' ', line)
                 try:
                     self.lqueue.append(json.loads(line.strip()))
                 except json.JSONDecodeError as e:
@@ -84,7 +110,7 @@ class LogMon:
             self.lqueue = []
 
     def equal(self, lhs, rhs):
-        if (callable(getattr(lhs, 'equal', None))):
+        if callable(getattr(lhs, "equal", None)):
             return lhs.equal(rhs)
         return lhs == rhs
 
@@ -108,7 +134,11 @@ class LogMon:
             self.errmesg = mesg
 
     def fmterror(self):
-        return f"Path: {'.'.join(self.errpath)}, error: {self.errmesg}" if self.errpath else f"Error: {self.errmesg}"
+        return (
+            f"Path: {'.'.join(self.errpath)}, error: {self.errmesg}"
+            if self.errpath
+            else f"Error: {self.errmesg}"
+        )
 
     def compare(self, dct, obj, path):
         if isinstance(dct, dict):
@@ -155,7 +185,9 @@ class LogMon:
         self.clear()
         result, message = self.match_any(dcts, seconds)
         if not result:
-            raise Exception(f"Unable to match: {dcts}. Path: {'.'.join(self.errpath)}, error: {self.errmesg}")
+            raise Exception(
+                f"Unable to match: {dcts}. Path: {'.'.join(self.errpath)}, error: {self.errmesg}"
+            )
         return message
 
     def expect_all(self, tuples, seconds=5):
@@ -172,10 +204,10 @@ def main(suite, location):
     except Exception as e:
         print(f"LogMon - Exception occured while running {suite}: {e} {traceback.format_exc()}")
 
-if __name__=='__main__':
-    parser = argparse.ArgumentParser(description='Log monitor')
-    parser.add_argument('suite', type=str, help='Test suite name')
-    parser.add_argument('location', type=str, help='Test suite location')
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Log monitor")
+    parser.add_argument("suite", type=str, help="Test suite name")
+    parser.add_argument("location", type=str, help="Test suite location")
     args = parser.parse_args()
     main(args.suite, args.location)
-

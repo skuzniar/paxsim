@@ -142,7 +142,7 @@ class Control:
 
         @classmethod
         def Refresh(cls, selector, qualifier=None):
-            return cls.wrap("Restate", selector, qualifier)
+            return cls.wrap("Refresh", selector, qualifier)
 
         @classmethod
         def Fill(cls, selector, qualifier=None):
