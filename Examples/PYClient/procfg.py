@@ -110,6 +110,7 @@ class ProCfg:
     def configurations(self):
         triplets = []
         for key, val in self.config.items():
+            key = key.split()[0]
             if key == "Simulator":
                 triplets.append(self.Simulator.configuration(val, self.tests, self.stage, self.verbose))
             elif False:

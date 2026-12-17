@@ -28,7 +28,7 @@ public:
 
         void init(const Config& config)
         {
-            if (auto [present, cfg] = config("Control.Order.State.Restate"); present) {
+            if (auto [present, cfg] = config("Control.Order.Restate"); present) {
                 if (auto count = load(cfg); count > 0) {
                     log << level::debug << ts << " Loaded " << count << " Order Restate entries." << std::endl;
                 }
@@ -53,7 +53,7 @@ public:
 
         void init(const Config& config)
         {
-            if (auto [present, cfg] = config("Control.Order.State.Refresh"); present) {
+            if (auto [present, cfg] = config("Control.Order.Refresh"); present) {
                 if (auto count = load(cfg); count > 0) {
                     log << level::debug << ts << " Loaded " << count << " Order Refresh entries." << std::endl;
                 }

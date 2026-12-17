@@ -24,7 +24,8 @@ class Control:
         return self.host and self.port
 
     def start(self):
-        pass
+        if self.host:
+            print(f"SimCtl - Starting: {self.host}:{self.port}")
         '''
         try:
             self.sock.connect((self.host, self.port))
@@ -34,6 +35,7 @@ class Control:
 
     def stop(self):
         if self.sock:
+            print(f"SimCtl - Stopping: {self.host}:{self.port}")
             self.sock.close()
 
     def send(self, *commands):
@@ -136,6 +138,10 @@ class Control:
 
         @classmethod
         def Restate(cls, selector, qualifier=None):
+            return cls.wrap("Restate", selector, qualifier)
+
+        @classmethod
+        def Refresh(cls, selector, qualifier=None):
             return cls.wrap("Restate", selector, qualifier)
 
         @classmethod

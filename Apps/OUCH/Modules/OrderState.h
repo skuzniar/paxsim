@@ -14,7 +14,7 @@ using namespace PaxSim::Core;
 using PaxSim::Core::log;
 
 //---------------------------------------------------------------------------------------------------------------------
-// Order restatement handling module.
+// Order refresh and restatement handling module.
 //---------------------------------------------------------------------------------------------------------------------
 template<typename Factory>
 class OrderState
