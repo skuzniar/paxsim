@@ -8,7 +8,7 @@ import json5 as json
 
 from pathlib import Path
 
-# --- Locate set of files given a list of paths
+# --- Locate set of files given a list of paths and file name patterns
 def locate(paths, patterns):
     files = []
     for p in paths:
@@ -29,9 +29,9 @@ class LogMon:
         # List of log filenames
         self.logs = []
 
-        # Lists of file descriptors and their modification times
+        # Lists of file descriptors and their sizes
         self.files = []
-        self.times = []
+        self.sizes = []
 
         # Log messages queue
         self.lqlock = threading.Lock()
@@ -49,22 +49,21 @@ class LogMon:
             paths = self.config["Paths"] if "Paths" in self.config else []
             names = self.config["Names"] if "Names" in self.config else []
 
-            self.logs = locate(paths, names)
-            while len(self.logs) != len(names) and seconds > 0:
-                self.logs = locate(paths, names)
+            while len(logs := locate(paths, names)) != len(names) and seconds > 0:
+                time.sleep(1)
                 seconds -= 1
-
-            if len(self.logs) != len(names):
+            if len(logs) != len(names):
                 raise Exception(f"Unable to locate: {names} in: {paths}.")
+            self.logs = logs
 
     def start(self):
         self.locate()
         for log in self.logs:
             file = open(log, "r")
-            self.callback(file.readlines())
+            size = self.currsize(file)
             self.files.append(file)
-            self.times.append(0)
-            print("LogMon - Opened:", log, file.fileno())
+            self.sizes.append(size)
+            print("LogMon - Opened:", log, file.fileno(), size)
 
         # Thread control
         self.run = True
@@ -83,18 +82,18 @@ class LogMon:
     def monitor(self):
         print("LogMon - Starting monitor run...")
         while self.run:
-            for i, (f, t) in enumerate(zip(self.files, self.times)):
-                mt = self.modtime(f)
-                if t < mt:
+            for i, (f, s) in enumerate(zip(self.files, self.sizes)):
+                cs = self.currsize(f)
+                if s < cs:
                     # print("File changed:", f.fileno())
                     self.callback(f.readlines())
-                    self.times[i] = mt
+                    self.sizes[i] = cs
             time.sleep(0.1)
-        print("LogMon - Stopping monitor run...")
+        print("LogMon - Stopped monitor run...")
 
-    def modtime(self, fileobj):
+    def currsize(self, fileobj):
         info = os.fstat(fileobj.fileno())
-        return info.st_mtime
+        return info.st_size
 
     def callback(self, lines):
         with self.lqlock:
