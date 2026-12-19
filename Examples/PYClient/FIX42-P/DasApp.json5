@@ -1,0 +1,38 @@
+{
+    Name: "FIX42 P Test Suite",
+
+    Workspace: {
+        Paths: [
+            "logs",
+            "sessions",
+        ],
+        Replicate: [
+            "configs",
+        ],
+    },
+
+    ProCfg: {
+        Simulator: {
+            Name: "Exchange Simulator",
+            Paths: [
+                "~/git/paxsim",
+                "~/dvlp/paxsim"
+            ],
+            Environ: {
+                DAS_HOME: '.',
+            }
+        }
+    },
+    SimCtl: {
+        Host: "localhost",
+        Port: 7888
+    },
+    XLogMon: {
+        Paths: [
+            "./logs",
+        ],
+        Names: [
+            "FIXMod.log",
+        ],
+    }
+}

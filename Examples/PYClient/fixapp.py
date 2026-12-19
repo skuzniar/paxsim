@@ -6,18 +6,8 @@ import traceback
 import threading
 import quickfix
 
-from datetime   import datetime
-from pathlib    import Path
-
-def locate(paths, pattern):
-    files = []
-    for p in paths:
-        for f in Path(os.path.expanduser(p)).rglob(pattern):
-            if Path.is_file(f):
-                files.append(f)
-    if not files:
-        raise Exception(f"Unable to locate: {pattern} in: {paths}.")
-    return str(max(files, key=os.path.getctime)) if files else None
+from datetime import datetime
+from common   import locatef
 
 __SOH__ = chr(1)
 
@@ -44,7 +34,7 @@ class FIXApp(quickfix.Application):
         return True
 
     def start(self):
-        self.config       = locate([os.getcwd()], "FIXApp.cfg")
+        self.config       = locatef([os.getcwd()], "FIXApp.cfg")
         self.settings     = quickfix.SessionSettings(self.config)
         self.storefactory = quickfix.FileStoreFactory(self.settings)
         self.logfactory   = quickfix.FileLogFactory(self.settings)

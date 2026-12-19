@@ -1,5 +1,15 @@
 {
-    Name: "FIX42 Test Suite",
+    Name: "FIX42 S Test Suite",
+
+    Workspace: {
+        Paths: [
+            "logs",
+            "sessions",
+        ],
+        Replicate: [
+            "configs",
+        ],
+    },
 
     ProCfg: {
         Simulator: {
@@ -16,5 +26,13 @@
     SimCtl: {
         Host: "localhost",
         Port: 7888
+    },
+    XLogMon: {
+        Paths: [
+            "./logs",
+        ],
+        Names: [
+            "FIXMod.log",
+        ],
     }
 }

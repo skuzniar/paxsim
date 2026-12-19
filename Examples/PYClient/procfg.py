@@ -4,27 +4,7 @@ import traceback
 
 import json5 as json
 
-from pathlib    import Path
-
-def locate(paths, predicate, *patterns):
-    for p in paths:
-        p = Path(p).expanduser()
-        if not p.is_absolute():
-            p = Path.cwd() / p
-        for pattern in patterns:
-            for f in p.rglob(pattern):
-                if predicate(f):
-                    return str(f)
-    raise Exception(f"Unable to locate: {patterns} in: {paths}.")
-
-def locatef(paths, *patterns):
-    return locate(paths, lambda f: f.is_file(), *patterns)
-
-def located(paths, *patterns):
-    return locate(paths, lambda f: f.is_dir(), *patterns)
-
-def locatex(paths, *patterns):
-    return locate(paths, lambda f: f.is_file() and os.access(f, os.X_OK), *patterns)
+from common    import located, locatef, locatex
 
 #--------------------------------------------------------------------------------------------------
 # Process configuration. Provides details about starting and stopping known and generic processes.
@@ -45,6 +25,7 @@ class ProCfg:
     class Generic:
         @classmethod
         def command(cls, config, tests, stage, verbose):
+            print(f"Using Generic configuration for: {config}")
             key = "Command"
             if key not in config:
                 raise Exception(f"Unable to find required key: {key} in: {config}")
@@ -78,11 +59,11 @@ class ProCfg:
     class Simulator:
         @classmethod
         def command(cls, config, tests, stage, verbose):
-            paths = (config['Paths'] if 'Paths' in config else []) + [stage]
+            paths = (config['Paths'] if 'Paths' in config else []) + [tests, stage]
             print(f"Searching for simulator components in: {paths}.")
 
             simexe = locatex(paths, "PAXSim")
-            simcfg = locatef([os.getcwd()], "PAXSim.cfg", "PAXSim.json5")
+            simcfg = locatef(paths, "PAXSim.cfg", "PAXSim.json5")
 
             return simexe + " -c " + simcfg
 

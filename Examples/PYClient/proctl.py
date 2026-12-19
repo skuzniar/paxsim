@@ -43,13 +43,12 @@ class ProCtl:
 
             try:
                 proc.wait(timeout=timeout)
-                raise Exception(f"ProCtl - Process: {name} exited with error code: {proc.returncode}")
+                if proc.returncode != 0:
+                    raise Exception(f"ProCtl - Process: {name} exited with error code: {proc.returncode}")
             except subprocess.TimeoutExpired:
-                pass
-
-            os.set_blocking(proc.stdout.fileno(), False)
-            self.procs.append((name, proc, stopcfg))
-            self.sells.register(proc.stdout, selectors.EVENT_READ)
+                os.set_blocking(proc.stdout.fileno(), False)
+                self.procs.append((name, proc, stopcfg))
+                self.sells.register(proc.stdout, selectors.EVENT_READ)
 
         # Thread control
         self.run = True

@@ -17,6 +17,7 @@ class Loader:
         self.verbose = verbose
 
         self.config = config
+        self.tests  = tests
         self.files  = []
         self.scan()
 
@@ -28,7 +29,7 @@ class Loader:
 
     def scan(self):
         self.files.clear()
-        for f in Path(os.getcwd()).rglob("*.py"):
+        for f in Path(self.tests).rglob("*.py"):
             d = os.path.dirname(f)
             if d not in sys.path:
                 sys.path.insert(1, d)
