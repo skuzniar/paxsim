@@ -40,14 +40,21 @@ class FIXApp(quickfix.Application):
         self.logfactory   = quickfix.FileLogFactory(self.settings)
         self.initiator    = quickfix.SocketInitiator(self, self.storefactory, self.settings, self.logfactory)
 
+        print("FIXApp - Start.")
         self.initiator.start()
 
     def stop(self):
+        print("FIXApp - Stop.")
         if hasattr(self, 'initiator'):
             self.initiator.stop()
+        if hasattr(self, 'sessionID'):
+            if session := quickfix.Session.lookupSession(self.sessionID):
+                print(f"FIXApp - Clearing session ID: {self.sessionID}")
+                session.reset()
 
     def onCreate(self, sessionID):
         print("Created Session: (%s)" % sessionID.toString())
+        self.sessionID = sessionID
         return
 
     def onLogon(self, sessionID):

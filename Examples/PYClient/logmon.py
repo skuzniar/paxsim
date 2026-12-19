@@ -57,6 +57,7 @@ class LogMon:
             self.logs = logs
 
     def start(self):
+        print("LogMon - Start.")
         self.locate()
         for log in self.logs:
             file = open(log, "r")
@@ -71,6 +72,7 @@ class LogMon:
         self.thread.start()
 
     def stop(self):
+        print("LogMon - Stop.")
         for file in self.files:
             print("LogMon - Closed:", file.fileno())
             file.close()

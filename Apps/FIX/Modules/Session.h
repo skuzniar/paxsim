@@ -188,7 +188,6 @@ private:
     void shutdown(Next& next)
     {
         if (m_context.state() == State::Normal) {
-            log << level::debug << ts << here << std::endl;
             for (const auto& [_, qualifier] : m_params.shutdown) {
                 shutdown(qualifier, next);
             }
@@ -209,7 +208,6 @@ private:
     void terminate(Next& next)
     {
         if (m_context.state() == State::Normal) {
-            log << level::debug << ts << here << std::endl;
             for (const auto& [_, qualifier] : m_params.terminate) {
                 terminate(qualifier, next);
             }

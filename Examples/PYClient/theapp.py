@@ -84,8 +84,9 @@ class TheApp:
             return
 
         for suite, location, config in self.loctuples:
-            print(f"====================== I={interactive} {self.name} - Selected suite: {suite}")
             self.runone(suite, location, config, interactive)
+            # TODO - FIXApp and/or SimCtl sessios prevent more that one runs
+            break
 
     # --- Test cases entry points
     def runone(self, suite, location, config, interactive):
