@@ -68,9 +68,35 @@ public:
         }
     };
 
+    class Terminate : public Generic
+    {
+    public:
+        explicit Terminate(const Config& config)
+        {
+            init(config);
+        }
+
+        void init(const Config& config)
+        {
+            if (auto [present, cfg] = config("Control.Session.Terminate"); present) {
+                if (auto count = load(cfg); count > 0) {
+                    log << level::debug << ts << " Loaded " << count << " Terminate entries." << std::endl;
+                }
+            }
+        }
+
+        void clear()
+        {
+            if (auto count = Generic::clear(); count > 0) {
+                log << level::debug << ts << " Cleared " << count << " Terminate entries." << std::endl;
+            }
+        }
+    };
+
     explicit Session(const Config& config)
       : login(config)
       , shutdown(config)
+      , terminate(config)
     {
     }
 
@@ -78,16 +104,19 @@ public:
     {
         login.init(config);
         shutdown.init(config);
+        terminate.init(config);
     }
 
     void clear()
     {
         login.clear();
         shutdown.clear();
+        terminate.clear();
     }
 
-    Login    login;
-    Shutdown shutdown;
+    Login     login;
+    Shutdown  shutdown;
+    Terminate terminate;
 };
 
 } // namespace Common::Params

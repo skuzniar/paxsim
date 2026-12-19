@@ -75,6 +75,15 @@ public:
         return true;
     }
 
+    // Terminate session if necessary
+    template<typename Next>
+    void eval(Next& next)
+    {
+        log << level::trace << ts << here << std::endl;
+        shutdown(next);
+        terminate(next);
+    }
+
 private:
     template<typename Message>
     void validate(const Message& msg)
@@ -173,6 +182,49 @@ private:
     {
         next.put(m_factory.gapfill());
         return false;
+    }
+
+    template<typename Next>
+    void shutdown(Next& next)
+    {
+        if (m_context.state() == State::Normal) {
+            log << level::debug << ts << here << std::endl;
+            for (const auto& [_, qualifier] : m_params.shutdown) {
+                shutdown(qualifier, next);
+            }
+        }
+    }
+
+    template<typename Next>
+    void shutdown(const Config& config, Next& next)
+    {
+        log << level::debug << ts << here << std::endl;
+        if (auto [present, reason] = config("Reason"); present) {
+            throw std::runtime_error("Shutting down with reason: " + static_cast<std::string>(reason));
+        }
+        throw std::runtime_error("Shutting down.");
+    }
+
+    template<typename Next>
+    void terminate(Next& next)
+    {
+        if (m_context.state() == State::Normal) {
+            log << level::debug << ts << here << std::endl;
+            for (const auto& [_, qualifier] : m_params.terminate) {
+                terminate(qualifier, next);
+            }
+        }
+    }
+
+    template<typename Next>
+    void terminate(const Config& config, Next& next)
+    {
+        log << level::debug << ts << here << std::endl;
+        // TODO - graceful shutdown
+        if (auto [present, reason] = config("Reason"); present) {
+            throw std::runtime_error("Terminating with reason: " + static_cast<std::string>(reason));
+        }
+        throw std::runtime_error("Terminating terminate.");
     }
 
 private:

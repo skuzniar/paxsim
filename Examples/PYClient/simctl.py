@@ -91,6 +91,10 @@ class Control:
         def Shutdown(cls, selector, qualifier=None):
             return cls.wrap("Shutdown", selector, qualifier)
 
+        @classmethod
+        def Terminate(cls, selector, qualifier=None):
+            return cls.wrap("Terminate", selector, qualifier)
+
         class Reject:
             @classmethod
             def wrap(cls, name, selector, qualifier=None):
