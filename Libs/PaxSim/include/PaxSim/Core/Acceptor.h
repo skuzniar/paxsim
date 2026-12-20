@@ -21,11 +21,13 @@ public:
       : m_iocontxt(iocontext)
       , m_acceptor{ m_iocontxt.context(), { boost::asio::ip::tcp::v4(), port } }
     {
+        log << level::debug << status << __func__ << '@' << this << std::endl;
         m_iocontxt.attach(this);
     }
 
     ~Acceptor()
     {
+        log << level::debug << status << __func__ << '@' << this << std::endl;
         m_iocontxt.detach(this);
     }
 

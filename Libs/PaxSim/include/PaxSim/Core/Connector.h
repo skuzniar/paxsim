@@ -26,11 +26,13 @@ public:
       , m_retries(retries)
       , m_delay(delay)
     {
+        log << level::debug << status << __func__ << '@' << this << std::endl;
         m_iocontxt.attach(this);
     }
 
     ~Connector()
     {
+        log << level::debug << status << __func__ << '@' << this << std::endl;
         m_iocontxt.detach(this);
     }
 

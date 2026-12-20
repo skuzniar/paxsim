@@ -78,7 +78,7 @@ class ProCfg:
 
         @classmethod
         def stopcfg(cls, config, tests, stage, verbose):
-            return ([10], 4)
+            return ([], 0)
 
         @classmethod
         def configuration(cls, config, tests, stage, verbose):

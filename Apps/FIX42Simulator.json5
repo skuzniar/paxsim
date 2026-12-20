@@ -3,7 +3,7 @@
         Type: "FIX42",
         Log: {
             Level: "debug",
-            // File: "FIX42Simulator.log",
+            File: "FIX42Simulator.log",
         },
     },
     Session: {

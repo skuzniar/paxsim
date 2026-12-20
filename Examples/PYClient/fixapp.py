@@ -51,10 +51,10 @@ class FIXApp(quickfix.Application):
             if session := quickfix.Session.lookupSession(self.sessionID):
                 print(f"FIXApp - Clearing session ID: {self.sessionID}")
                 session.reset()
+            self.sessionID = None
 
     def onCreate(self, sessionID):
         print("Created Session: (%s)" % sessionID.toString())
-        self.sessionID = sessionID
         return
 
     def onLogon(self, sessionID):

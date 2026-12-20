@@ -70,6 +70,15 @@ class ProCtl:
                     break
                 except subprocess.TimeoutExpired:
                     pass
+
+            print(f"ProCtl - Terminating: {name} pid: {proc.pid}")
+            proc.terminate()
+            try:
+                proc.wait(timeout=5)
+                break
+            except subprocess.TimeoutExpired:
+                pass
+
             print(f"ProCtl - Killing: {name} pid: {proc.pid}")
             proc.kill()
 

@@ -37,9 +37,6 @@ main(int argc, char* argv[])
     try {
         Core::IOContext context;
 
-        // TODO - setup log stream to point to std::cerr, etc.
-        Core::log << threshold::info;
-
         auto Acceptor = Core::Acceptor<Text::Handler>(context, 7777);
         Acceptor.listen();
         context.run();
