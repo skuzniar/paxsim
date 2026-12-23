@@ -56,7 +56,7 @@ class FIXApp(quickfix.Application):
         # Reset sequence numbers and wipe the persisted message store for every session of this initiator
         for sessionID in self.sessionIDs:
             if session := quickfix.Session.lookupSession(sessionID):
-                print(f"FIXApp - Resetting session: {sessionID.toString()}")
+                print(f"FIXApp - Resetting session {sessionID.toString()}")
                 session.reset()
 
         # Drop the initiator so its destructor deletes and unregisters the sessions; it holds the only references to
