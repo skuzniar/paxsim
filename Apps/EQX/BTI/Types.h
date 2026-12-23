@@ -4,9 +4,7 @@
 #include "Common/Utils.h"
 
 #include <algorithm>
-#include <concepts>
 #include <cmath>
-#include <bit>
 #include <charconv>
 #include <chrono>
 #include <array>
@@ -242,6 +240,21 @@ enum class OrderType : u8
     DarkBookOrder         = 12,
 };
 
+inline [[cppgen::auto]] std::ostream&
+operator<<(std::ostream& s, OrderType o)
+{
+    switch (o) {
+            // clang-format off
+        case OrderType::LimitOrder:            s << "1(LimitOrder)";            break;
+        case OrderType::PostOnlyCancelReplace: s << "8(PostOnlyCancelReplace)"; break;
+        case OrderType::PostOnly:              s << "9(PostOnly)";              break;
+        case OrderType::DarkBookOrder:         s << "12(DarkBookOrder)";        break;
+        default: s << std::to_string(static_cast<std::underlying_type_t<OrderType>>(o)) + "(Invalid OrderType)"; break;
+            // clang-format on
+    };
+    return s;
+}
+
 //---------------------------------------------------------------------------------------------------------------------
 // Time in Force
 //---------------------------------------------------------------------------------------------------------------------
@@ -251,6 +264,20 @@ enum class TimeInForce : u8
     FillOrKill        = 2,
     ImmediateOrCancel = 3,
 };
+
+inline [[cppgen::auto]] std::ostream&
+operator<<(std::ostream& s, TimeInForce o)
+{
+    switch (o) {
+            // clang-format off
+        case TimeInForce::DayOrder:          s << "1(DayOrder)";          break;
+        case TimeInForce::FillOrKill:        s << "2(FillOrKill)";        break;
+        case TimeInForce::ImmediateOrCancel: s << "3(ImmediateOrCancel)"; break;
+        default: s << std::to_string(static_cast<std::underlying_type_t<TimeInForce>>(o)) + "(Invalid TimeInForce)"; break;
+            // clang-format on
+    };
+    return s;
+}
 
 //---------------------------------------------------------------------------------------------------------------------
 // Order Side.
@@ -284,12 +311,24 @@ enum class OrderCapacity : u8
     RisklessPrincipal = 3,
 };
 
-// The structs below are embedded in wire messages and must have no padding.
-#pragma pack(1)
+inline [[cppgen::auto]] std::ostream&
+operator<<(std::ostream& s, OrderCapacity o)
+{
+    switch (o) {
+            // clang-format off
+        case OrderCapacity::Agency:            s << "1(Agency)";            break;
+        case OrderCapacity::Principal:         s << "2(Principal)";         break;
+        case OrderCapacity::RisklessPrincipal: s << "3(RisklessPrincipal)"; break;
+        default: s << std::to_string(static_cast<std::underlying_type_t<OrderCapacity>>(o)) + "(Invalid OrderCapacity)"; break;
+            // clang-format on
+    };
+    return s;
+}
 
 //---------------------------------------------------------------------------------------------------------------------
 // Order Flags.
 //---------------------------------------------------------------------------------------------------------------------
+#pragma pack(1)
 struct OrderFlags
 {
     u8 flags = 0;
@@ -301,6 +340,16 @@ struct OrderFlags
         DirectElectronicAccessClient = 0x04,
     };
 };
+
+inline [[cppgen::auto]] std::ostream&
+operator<<(std::ostream& s, const OrderFlags& o)
+{
+    // clang-format off
+    s << "[OrderFlags]=";
+    s << "Flags: " << o.flags;
+    // clang-format on
+    return s;
+}
 
 //---------------------------------------------------------------------------------------------------------------------
 // LIS Flags. Inbound Flags2 field of Order Add Extended and Flags field of IOI Add.
@@ -314,6 +363,16 @@ struct LISFlags
         LISOnly = 0x02,
     };
 };
+
+inline [[cppgen::auto]] std::ostream&
+operator<<(std::ostream& s, const LISFlags& o)
+{
+    // clang-format off
+    s << "[LISFlags]=";
+    s << "Value: " << o.value;
+    // clang-format on
+    return s;
+}
 
 //---------------------------------------------------------------------------------------------------------------------
 // Response Flags. Outbound Flags field of Order Add Response, Order Modify Response and Trade.
@@ -330,6 +389,16 @@ struct ResponseFlags
     };
 };
 
+inline [[cppgen::auto]] std::ostream&
+operator<<(std::ostream& s, const ResponseFlags& o)
+{
+    // clang-format off
+    s << "[ResponseFlags]=";
+    s << "Value: " << o.value;
+    // clang-format on
+    return s;
+}
+
 //---------------------------------------------------------------------------------------------------------------------
 // Liquidity Indicator.
 //---------------------------------------------------------------------------------------------------------------------
@@ -339,6 +408,20 @@ enum class LiquidityIndicator : u8
     RemovedLiquidity               = 2,
     RemovedLiquidityHiddenQuantity = 3,
 };
+
+inline [[cppgen::auto]] std::ostream&
+operator<<(std::ostream& s, LiquidityIndicator o)
+{
+    switch (o) {
+            // clang-format off
+        case LiquidityIndicator::AddedLiquidity:                 s << "1(AddedLiquidity)";                 break;
+        case LiquidityIndicator::RemovedLiquidity:               s << "2(RemovedLiquidity)";               break;
+        case LiquidityIndicator::RemovedLiquidityHiddenQuantity: s << "3(RemovedLiquidityHiddenQuantity)"; break;
+        default: s << std::to_string(static_cast<std::underlying_type_t<LiquidityIndicator>>(o)) + "(Invalid LiquidityIndicator)"; break;
+            // clang-format on
+    };
+    return s;
+}
 
 //---------------------------------------------------------------------------------------------------------------------
 // Decision Maker.
@@ -383,6 +466,15 @@ struct DecisionMaker
         }
     };
 
+    friend [[cppgen::auto]] std::ostream& operator<<(std::ostream& s, const Selector& o)
+    {
+        // clang-format off
+        s << "[Selector]=";
+        s << "Bits: " << o.bits;
+        // clang-format on
+        return s;
+    }
+
     struct ShortCode
     {
         u32 code = 0;
@@ -396,9 +488,29 @@ struct DecisionMaker
         };
     };
 
+    friend [[cppgen::auto]] std::ostream& operator<<(std::ostream& s, const ShortCode& o)
+    {
+        // clang-format off
+        s << "[ShortCode]=";
+        s << "Code: " << o.code;
+        // clang-format on
+        return s;
+    }
+
     Selector  selector;
     ShortCode code;
 };
+
+inline [[cppgen::auto]] std::ostream&
+operator<<(std::ostream& s, const DecisionMaker& o)
+{
+    // clang-format off
+    s << "[DecisionMaker]=";
+    s << "Selector: " << o.selector << ' ';
+    s << "Code: "     << o.code;
+    // clang-format on
+    return s;
+}
 
 //---------------------------------------------------------------------------------------------------------------------
 // Modification Reason.
@@ -408,6 +520,19 @@ enum class ModifyReason : u8
     ModificationAccepted    = 1,
     CancelledByModification = 2, // Modification updated remaining quantity to zero
 };
+
+inline [[cppgen::auto]] std::ostream&
+operator<<(std::ostream& s, ModifyReason o)
+{
+    switch (o) {
+            // clang-format off
+        case ModifyReason::ModificationAccepted:    s << "1(ModificationAccepted)";    break;
+        case ModifyReason::CancelledByModification: s << "2(CancelledByModification)"; break;
+        default: s << std::to_string(static_cast<std::underlying_type_t<ModifyReason>>(o)) + "(Invalid ModifyReason)"; break;
+            // clang-format on
+    };
+    return s;
+}
 
 //---------------------------------------------------------------------------------------------------------------------
 // Cancel Reason.
@@ -433,6 +558,35 @@ enum class CancelReason : u8
     Unsuccessful           = 19,
     Technical              = 20,
 };
+
+inline [[cppgen::auto]] std::ostream&
+operator<<(std::ostream& s, CancelReason o)
+{
+    switch (o) {
+            // clang-format off
+        case CancelReason::None:                   s << "0(None)";                    break;
+        case CancelReason::MemberRequest:          s << "1(MemberRequest)";           break;
+        case CancelReason::EquinoxForcedCancel:    s << "2(EquinoxForcedCancel)";     break;
+        case CancelReason::MarketClose:            s << "3(MarketClose)";             break;
+        case CancelReason::Expired:                s << "4(Expired)";                 break;
+        case CancelReason::Reserved:               s << "5(Reserved)";                break;
+        case CancelReason::Aborted:                s << "6(Aborted)";                 break;
+        case CancelReason::Reserved2:              s << "7(Reserved2)";               break;
+        case CancelReason::CancelOnDisconnect:     s << "8(CancelOnDisconnect)";      break;
+        case CancelReason::PostOnlyCancel:         s << "9(PostOnlyCancel)";          break;
+        case CancelReason::CancelResidualQuantity: s << "10(CancelResidualQuantity)"; break;
+        case CancelReason::PostOnlyCancelResting:  s << "11(PostOnlyCancelResting)";  break;
+        case CancelReason::MinimumRestingValue:    s << "12(MinimumRestingValue)";    break;
+        case CancelReason::CancelPending:          s << "14(CancelPending)";          break;
+        case CancelReason::LimitExceeded:          s << "17(LimitExceeded)";          break;
+        case CancelReason::CounterpartyCancel:     s << "18(CounterpartyCancel)";     break;
+        case CancelReason::Unsuccessful:           s << "19(Unsuccessful)";           break;
+        case CancelReason::Technical:              s << "20(Technical)";              break;
+        default: s << std::to_string(static_cast<std::underlying_type_t<CancelReason>>(o)) + "(Invalid CancelReason)"; break;
+            // clang-format on
+    };
+    return s;
+}
 
 //---------------------------------------------------------------------------------------------------------------------
 // Reject Reason.
@@ -469,6 +623,45 @@ enum class RejectReason : u8
     RejectInternal            = 31,
 };
 
+inline [[cppgen::auto]] std::ostream&
+operator<<(std::ostream& s, RejectReason o)
+{
+    switch (o) {
+            // clang-format off
+        case RejectReason::NotAuthorizedToTrade:      s << "1(NotAuthorizedToTrade)";      break;
+        case RejectReason::InvalidQuantity:           s << "2(InvalidQuantity)";           break;
+        case RejectReason::InvalidPrice:              s << "3(InvalidPrice)";              break;
+        case RejectReason::UnknownSecurity:           s << "4(UnknownSecurity)";           break;
+        case RejectReason::PriceDoesNotConformToTick: s << "5(PriceDoesNotConformToTick)"; break;
+        case RejectReason::InvalidOrderType:          s << "6(InvalidOrderType)";          break;
+        case RejectReason::InvalidSide:               s << "7(InvalidSide)";               break;
+        case RejectReason::InvalidOrderCapacity:      s << "8(InvalidOrderCapacity)";      break;
+        case RejectReason::MarketIsClosed:            s << "9(MarketIsClosed)";            break;
+        case RejectReason::Halted:                    s << "10(Halted)";                   break;
+        case RejectReason::Suspended:                 s << "11(Suspended)";                break;
+        case RejectReason::InvalidTimeinforce:        s << "12(InvalidTimeinforce)";       break;
+        case RejectReason::OrderNotFound:             s << "13(OrderNotFound)";            break;
+        case RejectReason::FailedPriceRangeCheck:     s << "15(FailedPriceRangeCheck)";    break;
+        case RejectReason::InvalidAccount:            s << "16(InvalidAccount)";           break;
+        case RejectReason::NotSupported:              s << "17(NotSupported)";             break;
+        case RejectReason::MaxValueExceeded:          s << "18(MaxValueExceeded)";         break;
+        case RejectReason::Reserved:                  s << "19(Reserved)";                 break;
+        case RejectReason::DropFeedDown:              s << "20(DropFeedDown)";             break;
+        case RejectReason::TechnicalReject:           s << "21(TechnicalReject)";          break;
+        case RejectReason::StockRestricted:           s << "23(StockRestricted)";          break;
+        case RejectReason::MinimumConsideration:      s << "24(MinimumConsideration)";     break;
+        case RejectReason::Reserved_:                 s << "25(Reserved_)";                break;
+        case RejectReason::StatusDetail:              s << "26(StatusDetail)";             break;
+        case RejectReason::Invalid:                   s << "27(Invalid)";                  break;
+        case RejectReason::BadDate:                   s << "29(BadDate)";                  break;
+        case RejectReason::Duplicate:                 s << "30(Duplicate)";                break;
+        case RejectReason::RejectInternal:            s << "31(RejectInternal)";           break;
+        default: s << std::to_string(static_cast<std::underlying_type_t<RejectReason>>(o)) + "(Invalid RejectReason)"; break;
+            // clang-format on
+    };
+    return s;
+}
+
 //---------------------------------------------------------------------------------------------------------------------
 // Status Detail. Holds own enum or Reject Reason.
 //---------------------------------------------------------------------------------------------------------------------
@@ -493,6 +686,15 @@ struct StatusDetail
     }
 };
 
+inline [[cppgen::auto]] std::ostream&
+operator<<(std::ostream& s, const StatusDetail& o)
+{
+    // clang-format off
+    s << "[StatusDetail]=";
+    s << "Value: " << o.value;
+    // clang-format on
+    return s;
+}
 //---------------------------------------------------------------------------------------------------------------------
 // Order Status. Combines order status (bits 5-7) and modification, cancel or reject reason code (bits 0-4).
 //---------------------------------------------------------------------------------------------------------------------
@@ -555,6 +757,15 @@ private:
     }
 };
 
+inline [[cppgen::auto]] std::ostream&
+operator<<(std::ostream& s, const OrderStatus& o)
+{
+    // clang-format off
+    s << "[OrderStatus]=";
+    s << "Value: " << o.value;
+    // clang-format on
+    return s;
+}
 #pragma pack()
 
 } // namespace EQX::BTI
