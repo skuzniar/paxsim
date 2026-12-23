@@ -26,7 +26,7 @@ class ProCtl:
         self.sells = selectors.DefaultSelector()
 
         for (name, (command, environ, timeout), stopcfg) in self.configurations:
-            print(f"ProCtl - Starting: {name} [{command}]")
+            print(f"ProCtl - Starting {name} [{command}]")
 
             for key, val in environ.items():
                 os.environ[key] = val
@@ -64,7 +64,7 @@ class ProCtl:
         for (name, proc, (signals, timeout)) in reversed(self.procs):
             signals = signals + [signal.SIGTERM]
             for sig in signals:
-                print(f"ProCtl - Signaling: {name} pid: {proc.pid} using signal: {sig}")
+                print(f"ProCtl - Signaling {name} pid: {proc.pid} using signal: {sig}")
                 proc.send_signal(sig)
                 try:
                     proc.wait(timeout=timeout)
@@ -73,7 +73,7 @@ class ProCtl:
                     pass
 
             if proc.poll() is None:
-                print(f"ProCtl - Killing: {name} pid: {proc.pid}")
+                print(f"ProCtl - Killing {name} pid: {proc.pid}")
                 proc.kill()
 
             '''
@@ -86,7 +86,7 @@ class ProCtl:
             '''
 
     def monitor(self):
-        print("ProCtl - Starting monitor run...")
+        print("ProCtl - Starting monitor.")
         while self.run:
             events = self.sells.select(1)
             for key, mask in events:
@@ -102,7 +102,7 @@ class ProCtl:
                         print(proc.pid, errs)
                     self.procs.pop(0)
                     self.sells.unregister(proc.stdout)
-        print("ProCtl - Stopping monitor run...")
+        print("ProCtl - Stopping monitor.")
 
 def main(config):
     try:

@@ -25,7 +25,7 @@ class Control:
 
     def start(self):
         if self.host:
-            print(f"SimCtl - Starting: {self.host}:{self.port}")
+            print(f"SimCtl - Starting simulator controller at {self.host}:{self.port}")
         '''
         try:
             self.sock.connect((self.host, self.port))
@@ -35,7 +35,7 @@ class Control:
 
     def stop(self):
         if self.sock:
-            print(f"SimCtl - Stopping: {self.host}:{self.port}")
+            print(f"SimCtl - Stopping simulator controller at {self.host}:{self.port}")
             self.sock.close()
 
     def send(self, *commands):

@@ -35,7 +35,7 @@ class TheApp:
             for f in self.tests.rglob(pattern):
                 if f.is_file():
                     files.append(str(f))
-        print(f"{self.name} - files: {files}")
+        print(f"{self.name} - Files: {files}")
 
         # --- Loctuples is a list of tuples each containing a suite name, its location and the config dictionary
         loctuples = list()
@@ -46,7 +46,7 @@ class TheApp:
                 name = data["Name"]
                 loctuples.append((name, path, data))
 
-        print(f"{self.name} - loctuples: {loctuples}")
+        print(f"{self.name} - Suites: {[lt[0] for lt in loctuples]}")
         return loctuples
 
     def makeworkspace(self, location, config):

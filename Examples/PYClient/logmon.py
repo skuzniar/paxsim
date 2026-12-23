@@ -82,7 +82,7 @@ class LogMon:
             self.thread.join()
 
     def monitor(self):
-        print("LogMon - Starting monitor run...")
+        print("LogMon - Starting monitor.")
         while self.run:
             for i, (f, s) in enumerate(zip(self.files, self.sizes)):
                 cs = self.currsize(f)
@@ -91,7 +91,7 @@ class LogMon:
                     self.callback(f.readlines())
                     self.sizes[i] = cs
             time.sleep(0.1)
-        print("LogMon - Stopped monitor run...")
+        print("LogMon - Stopped monitor.")
 
     def currsize(self, fileobj):
         info = os.fstat(fileobj.fileno())
