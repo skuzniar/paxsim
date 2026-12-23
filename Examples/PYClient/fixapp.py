@@ -19,7 +19,8 @@ class FIXApp(quickfix.Application):
         self.config  = config
         self.verbose = verbose
 
-        self.sessionID = None
+        self.sessionID  = None
+        self.sessionIDs = []
         self.UID = int(time.time())
 
         # Messages queue
@@ -45,15 +46,35 @@ class FIXApp(quickfix.Application):
 
     def stop(self):
         print("FIXApp - Stop.")
-        if hasattr(self, 'initiator'):
-            self.initiator.stop()
-        if hasattr(self, 'sessionID'):
-            if session := quickfix.Session.lookupSession(self.sessionID):
-                print(f"FIXApp - Clearing session ID: {self.sessionID}")
+        initiator = getattr(self, 'initiator', None)
+        if initiator is None:
+            return
+
+        # Logout and disconnect; the Session objects stay registered while the initiator is alive
+        initiator.stop()
+
+        # Reset sequence numbers and wipe the persisted message store for every session of this initiator
+        for sessionID in self.sessionIDs:
+            if session := quickfix.Session.lookupSession(sessionID):
+                print(f"FIXApp - Resetting session: {sessionID.toString()}")
                 session.reset()
-            self.sessionID = None
+
+        # Drop the initiator so its destructor deletes and unregisters the sessions; it holds the only references to
+        # the store/log factories and settings besides ours, so release those as well
+        del initiator, self.initiator
+        del self.storefactory
+        del self.logfactory
+        del self.settings
+
+        self.sessionID  = None
+        self.sessionIDs = []
+        self.purge()
 
     def onCreate(self, sessionID):
+        # Keep a copy: the sessionID passed in is owned by QuickFIX
+        sid = quickfix.SessionID()
+        sid.fromString(sessionID.toString())
+        self.sessionIDs.append(sid)
         print("Created Session: (%s)" % sessionID.toString())
         return
 
