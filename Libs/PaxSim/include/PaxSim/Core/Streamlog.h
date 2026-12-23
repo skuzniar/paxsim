@@ -178,7 +178,7 @@ struct Logstream : public std::ostream
 
     void is(const std::string& file)
     {
-        ofs = std::ofstream(file);
+        ofs = std::ofstream(file, std::ios::app);
         rdbuf(ofs.rdbuf());
     }
 

@@ -61,7 +61,8 @@ class ProCtl:
             self.thread.join()
 
         self.sells.close()
-        for (name, proc, (signals, timeout)) in self.procs:
+        for (name, proc, (signals, timeout)) in reversed(self.procs):
+            signals = signals + [signal.SIGTERM]
             for sig in signals:
                 print(f"ProCtl - Signaling: {name} pid: {proc.pid} using signal: {sig}")
                 proc.send_signal(sig)
@@ -71,16 +72,9 @@ class ProCtl:
                 except subprocess.TimeoutExpired:
                     pass
 
-            print(f"ProCtl - Terminating: {name} pid: {proc.pid}")
-            proc.terminate()
-            try:
-                proc.wait(timeout=5)
-                break
-            except subprocess.TimeoutExpired:
-                pass
-
-            print(f"ProCtl - Killing: {name} pid: {proc.pid}")
-            proc.kill()
+            if proc.poll() is None:
+                print(f"ProCtl - Killing: {name} pid: {proc.pid}")
+                proc.kill()
 
             '''
             proc.kill()

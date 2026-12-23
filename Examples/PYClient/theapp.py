@@ -86,7 +86,6 @@ class TheApp:
         for suite, location, config in self.loctuples:
             self.runone(suite, location, config, interactive)
             # TODO - FIXApp and/or SimCtl sessios prevent more that one runs
-            break
 
     # --- Test cases entry points
     def runone(self, suite, location, config, interactive):
