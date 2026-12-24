@@ -21,6 +21,12 @@ class Loader:
         self.files  = []
         self.scan()
 
+    def start(self):
+        pass
+
+    def stop(self):
+        pass
+
     def module(self, path):
         spc = importlib.util.spec_from_file_location("module_name", path)
         mod = importlib.util.module_from_spec(spc)

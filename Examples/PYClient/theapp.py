@@ -85,7 +85,6 @@ class TheApp:
 
         for suite, location, config in self.loctuples:
             self.runone(suite, location, config, interactive)
-            # TODO - FIXApp and/or SimCtl sessios prevent more that one runs
 
     # --- Test cases entry points
     def runone(self, suite, location, config, interactive):
@@ -103,6 +102,7 @@ class TheApp:
                 simctl.start()
                 fixapp.start()
                 logmon.start()
+                loader.start()
 
                 if interactive:
                     self.interact(loader, fixapp, simctl, logmon)
@@ -112,6 +112,7 @@ class TheApp:
             except Exception as e:
                 print(f"{self.name} - Exception occured: {e} {traceback.format_exc()}")
 
+            loader.start()
             logmon.stop()
             fixapp.stop()
             simctl.stop()
