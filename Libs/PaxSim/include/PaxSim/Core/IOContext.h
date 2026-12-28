@@ -47,6 +47,19 @@ public:
         }
     }
 
+    void attach(boost::asio::steady_timer* timer)
+    {
+        if (m_timers.insert(timer).second) {
+            log << level::debug << status << "Attached timer " << timer << ' ' << m_timers.size() << std::endl;
+        }
+    }
+    void detach(boost::asio::steady_timer* timer)
+    {
+        if (m_timers.erase(timer) > 0) {
+            log << level::debug << status << "Detached timer " << timer << ' ' << m_timers.size() << std::endl;
+        }
+    }
+
     void run()
     {
         log << level::debug << status << "Starting..." << std::endl;
@@ -59,6 +72,16 @@ public:
         m_context.stop();
     }
 
+    void trigger()
+    {
+        post([this]() {
+            for (auto* timer : m_timers) {
+                log << level::debug << status << "Canceling timer " << timer << std::endl;
+                timer->cancel();
+            }
+        });
+    }
+
     template<typename F>
     void post(F&& f)
     {
@@ -66,9 +89,10 @@ public:
     }
 
 private:
-    boost::asio::io_context m_context;
-    boost::asio::signal_set m_signals;
-    std::set<std::size_t>   m_set;
+    boost::asio::io_context              m_context;
+    boost::asio::signal_set              m_signals;
+    std::set<std::size_t>                m_set;
+    std::set<boost::asio::steady_timer*> m_timers;
 };
 
 } // namespace PaxSim::Core

@@ -28,6 +28,7 @@ public:
     {
         log << level::info << status << __func__ << '@' << this << std::endl;
         m_iocontx.attach(this);
+        m_iocontx.attach(&this->m_timer);
 
         if constexpr (has_init<IOHandler>) {
             m_handler.init();
@@ -38,6 +39,7 @@ public:
     {
         log << level::info << status << __func__ << '@' << this << std::endl;
         m_iocontx.detach(this);
+        m_iocontx.detach(&this->m_timer);
         try {
             m_timer.cancel();
         } catch (...) {
@@ -66,6 +68,8 @@ private:
                     if constexpr (has_eval<IOHandler>) {
                         m_handler.eval();
                     }
+                    // Trigger evaluation on all registered handlers
+                    m_iocontx.trigger();
                 } while (m_ibuf.rsize() > 0 && begpos != m_ibuf.rpos());
             }
         } catch (const std::exception& ex) {
@@ -163,7 +167,7 @@ private:
     void on_timeout(std::shared_ptr<IOSession> s, const boost::system::error_code& e)
     {
         log << level::trace << ts << here << ' ' << e << std::endl;
-        if (e == boost::system::error_code()) {
+        if (e == boost::system::error_code() || e == boost::asio::error::operation_aborted) {
             try {
                 m_timepoint = m_handler.timeout(std::chrono::steady_clock::now());
                 if constexpr (has_eval<IOHandler>) {

@@ -112,7 +112,7 @@ class TheApp:
             except Exception as e:
                 print(f"{self.name} - Exception occured: {e} {traceback.format_exc()}")
 
-            loader.start()
+            loader.stop()
             logmon.stop()
             fixapp.stop()
             simctl.stop()
