@@ -37,6 +37,7 @@ public:
     ~IOSession()
     {
         log << level::info << status << __func__ << '@' << this << std::endl;
+        m_iocontx.detach(this);
         try {
             m_timer.cancel();
         } catch (...) {
