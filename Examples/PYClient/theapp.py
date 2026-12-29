@@ -1,7 +1,6 @@
 import os
 import argparse
 import traceback
-import time
 import shutil
 
 import json5 as json
@@ -12,7 +11,7 @@ from contextlib import chdir
 
 from proctl import ProCtl
 from simctl import SimCtl
-from fixapp import FIXApp
+from client import Client
 from logmon import LogMon
 from loader import Loader
 from runner import Runner
@@ -93,28 +92,28 @@ class TheApp:
 
             proctl = ProCtl(config, location, str(self.stage), interactive)
             simctl = SimCtl(config, location, str(self.stage), interactive)
-            fixapp = FIXApp(config, location, str(self.stage), interactive)
+            client = Client(config, location, str(self.stage), interactive)
             logmon = LogMon(config, location, str(self.stage), interactive)
             loader = Loader(config, location, str(self.stage), interactive)
 
             try:
                 proctl.start()
                 simctl.start()
-                fixapp.start()
+                client.start()
                 logmon.start()
                 loader.start()
 
                 if interactive:
-                    self.interact(loader, fixapp, simctl, logmon)
+                    self.interact(loader, client, simctl, logmon)
                 else:
-                    self.execute(loader, fixapp, simctl, logmon)
+                    self.execute(loader, client, simctl, logmon)
 
             except Exception as e:
                 print(f"{self.name} - Exception occured: {e} {traceback.format_exc()}")
 
             loader.stop()
             logmon.stop()
-            fixapp.stop()
+            client.stop()
             simctl.stop()
             proctl.stop()
 
