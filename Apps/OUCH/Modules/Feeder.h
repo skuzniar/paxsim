@@ -44,7 +44,7 @@ public:
         if (now >= m_expr && m_session.state() == State::Normal) {
             feed(next);
         }
-        return m_expr = std::chrono::steady_clock::now() + std::chrono::seconds(50);
+        return m_expr = std::chrono::steady_clock::now() + std::chrono::seconds(5);
     }
 
 private:
@@ -52,17 +52,12 @@ private:
     void feed(Next& next)
     {
         next.put(m_factory.enterOrder());
-        next.put(m_factory.replaceOrder());
-        next.put(m_factory.cancelOrder());
-
-        next.put(m_factory.enterReject());
-        next.put(m_factory.orderFill());
     }
 
     Context::Session& m_session;
     Factory           m_factory;
 
-    timepoint m_expr = std::chrono::steady_clock::now() + std::chrono::seconds(50);
+    timepoint m_expr = std::chrono::steady_clock::now() + std::chrono::seconds(5);
 };
 
 } // namespace OUCH::Modules

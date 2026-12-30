@@ -555,6 +555,23 @@ public:
         return omsg.commit();
     }
 
+    //-----------------------------------------------------------------------------------------------------------------
+    // Client application support
+    //-----------------------------------------------------------------------------------------------------------------
+    OMessage enterOrder()
+    {
+        auto omsg = make(msg_type::NewOrderSingle);
+
+        omsg.push_back_string(tag::ClOrdID, Order::anOrderID());
+        omsg.push_back_string(tag::Symbol, "IBM");
+        omsg.push_back_char(tag::Side, std::underlying_type_t<Order::Side>(Order::Side::Buy));
+        omsg.push_back_char(tag::OrdType, std::underlying_type_t<Order::Type>(Order::Type::Limit));
+        omsg.push_back_int(tag::OrderQty, 100);
+        omsg.push_back_decimal(tag::Price, split(100.8));
+
+        return omsg.commit();
+    }
+
 private:
     OMessage make(const char* msgtype)
     {

@@ -53,8 +53,8 @@ private:
     void feed(Next& next)
     {
         next.put(m_factory.enterOrder());
-        next.put(m_factory.replaceOrder());
-        next.put(m_factory.cancelOrder());
+        // next.put(m_factory.replaceOrder());
+        // next.put(m_factory.cancelOrder());
     }
 
     Context::Session& m_session;

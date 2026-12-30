@@ -10,6 +10,7 @@
 #include "Modules/Parser.h"
 #include "Modules/Session.h"
 #include "Modules/Initiator.h"
+#include "Modules/Feeder.h"
 #include "Modules/Writer.h"
 
 #include "Common/Params/Session.h"
@@ -26,9 +27,10 @@ struct Client
     using Writer    = OUCH::Modules::Writer<OUCH::OUCH50::Factory>;
     using Session   = OUCH::Modules::Session<OUCH::OUCH50::Factory>;
     using Initiator = OUCH::Modules::Initiator<OUCH::OUCH50::Factory>;
+    using Feeder    = OUCH::Modules::Feeder<OUCH::OUCH50::Factory>;
 
     // Handler will be used once the connection to the server has been completed.
-    using Handler = PaxSim::Core::Pipeline<Parser, PaxSim::Core::Flareout<Session, Initiator>, Writer>;
+    using Handler = PaxSim::Core::Pipeline<Parser, PaxSim::Core::Flareout<Session, Initiator, Feeder>, Writer>;
 };
 
 void

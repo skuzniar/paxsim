@@ -10,6 +10,7 @@
 #include "Modules/Parser.h"
 #include "Modules/Session.h"
 #include "Modules/Initiator.h"
+#include "Modules/Feeder.h"
 #include "Modules/Writer.h"
 
 #include "Common/Params/Session.h"
@@ -25,9 +26,10 @@ struct Client
     using Writer    = FIX::Modules::Writer<FIX::FIX42::Factory>;
     using Session   = FIX::Modules::Session<FIX::FIX42::Factory>;
     using Initiator = FIX::Modules::Initiator<FIX::FIX42::Factory>;
+    using Feeder    = FIX::Modules::Feeder<FIX::FIX42::Factory>;
 
     // Handler will be used once the connection to the server has been completed.
-    using Handler = PaxSim::Core::Pipeline<Parser, PaxSim::Core::Flareout<Session, Initiator>, Writer>;
+    using Handler = PaxSim::Core::Pipeline<Parser, PaxSim::Core::Flareout<Session, Initiator, Feeder>, Writer>;
 };
 
 void

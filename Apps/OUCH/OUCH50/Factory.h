@@ -521,6 +521,25 @@ public:
         return omsg;
     }
 
+    //-----------------------------------------------------------------------------------------------------------------
+    // Client application support
+    //-----------------------------------------------------------------------------------------------------------------
+    EnterOrder enterOrder()
+    {
+        EnterOrder omsg;
+
+        omsg.userRefNum       = 1;
+        omsg.buySellIndicator = BuySellIndicator::Buy;
+        omsg.quantity         = 100;
+        omsg.orderBook        = 1234;
+        omsg.price            = 100.9;
+        omsg.user             = std::string_view("PAXCLN");
+        omsg.capacity         = Capacity::Client;
+        omsg.algoIndicator    = AlgoIndicator::Algo;
+
+        return omsg;
+    }
+
 private:
     Context::Session& m_session;
 };
