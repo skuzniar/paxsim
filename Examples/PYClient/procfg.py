@@ -4,7 +4,7 @@ import traceback
 
 import json5 as json
 
-from common    import located, locatef, locatex
+from common import locatef, locatex
 
 #--------------------------------------------------------------------------------------------------
 # Process configuration. Provides details about starting and stopping known and generic processes.
@@ -63,7 +63,11 @@ class ProCfg:
             print(f"Searching for simulator components in: {paths}.")
 
             simexe = locatex(paths, "PAXSim")
+            if not simexe:
+                raise Exception(f"Unable to locate: PAXSim in: {paths}.")
             simcfg = locatef(paths, "PAXSim.cfg", "PAXSim.json5")
+            if not simcfg:
+                raise Exception(f"Unable to locate: PAXSim.cfg or PAXSim.json5 in: {paths}.")
 
             return simexe + " -c " + simcfg
 

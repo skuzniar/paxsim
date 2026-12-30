@@ -11,7 +11,7 @@ def locate(paths, predicate, *patterns):
             for f in p.rglob(pattern):
                 if predicate(f):
                     return str(f)
-    raise Exception(f"Unable to locate: {patterns} in: {paths}.")
+    return None
 
 def locatef(paths, *patterns):
     return locate(paths, lambda f: f.is_file(), *patterns)

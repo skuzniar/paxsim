@@ -72,6 +72,8 @@ class TheApp:
             replicas = wkconf["Replicate"] if "Replicate" in wkconf else []
             for replica in replicas:
                 rpath = located([location], replica)
+                if not rpath:
+                    raise Exception(f"Unable to find {replica} in {location}")
                 shutil.copytree(rpath, replica, dirs_exist_ok=True)
 
         return wkroot

@@ -35,7 +35,9 @@ class FIXApp(quickfix.Application):
         return True
 
     def start(self):
-        self.config       = locatef([os.getcwd()], "FIXApp.cfg")
+        self.config = locatef([os.getcwd()], "FIXApp.cfg")
+        if not self.config:
+            raise Exception(f"Unable to locate: FIXApp.cfg in: {os.getcwd()}.")
         self.settings     = quickfix.SessionSettings(self.config)
         self.storefactory = quickfix.FileStoreFactory(self.settings)
         self.logfactory   = quickfix.FileLogFactory(self.settings)
