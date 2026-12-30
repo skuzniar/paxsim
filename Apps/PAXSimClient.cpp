@@ -85,14 +85,10 @@ main(int argc, char* argv[])
             Core::log.is(f);
         }
 
-        // Select the type of client to run
-        const std::string& type = static_cast<std::string>(config["Appliction.Type"]);
-        if (type.empty()) {
-            std::cerr << "Missing Client type ('Type') property in: " << cfgfile << '\n';
-            return -1;
-        }
-
         Core::IOContext iocontext;
+
+        // Select the type of client to run
+        const std::string& type = static_cast<std::string>(config["Application.Type"]);
 
         std::thread thread;
         if (type == "FIX42") {
@@ -116,6 +112,7 @@ main(int argc, char* argv[])
 
         iocontext.stop();
         thread.join();
+
     } catch (const std::exception& e) {
         std::cerr << "Application failure: " << e.what() << '.' << '\n';
     }

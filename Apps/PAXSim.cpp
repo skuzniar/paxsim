@@ -35,7 +35,7 @@ main(int argc, char* argv[])
     std::filesystem::path cfgfile;
 
     int c = 0;
-    while ((c = getopt(argc, argv, "c:h:i")) != -1) {
+    while ((c = getopt(argc, argv, "c:h")) != -1) {
         switch (c) {
             case 'c':
                 cfgfile = optarg;

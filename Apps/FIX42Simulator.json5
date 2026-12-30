@@ -17,46 +17,39 @@
     },
     Control: {
         Acceptor: {
-            Port: 8888,
+            Port: 7888,
         },
         Order: {
             Reject:  {
                 Enter: 
                 [
-                    {Selector: {}              , Qualifier: {Reason:  1}},
                     {Selector: {Quantity: 5101}, Qualifier: {Reason: 11, Text: "Order Enter reject"}},
                 ],
                 Replace: 
                 [
-                    {Selector: {}              , Qualifier: {Reason:  1}},
                     {Selector: {Quantity: 5101}, Qualifier: {Reason: 11, Text: "Order Replace reject"}},
                 ],
                 Cancel: 
                 [
-                    {Selector: {}              , Qualifier: {Reason:  1}},
                     {Selector: {Quantity: 5101}, Qualifier: {Reason: 11, Text: "Order Cancel reject"}},
                 ],
             },
             Cancel: 
             [
-                {"Selector": {}                , "Qualifier": {"Reason":  "Supervisory"}},
                 {"Selector": {"Quantity": 5101}, "Qualifier": {"Reason": "UserRequested"}},
             ],
             Fill: 
             [
-                {"Selector": {}                , "Qualifier": [ { Quantity:  100, Price:  1.23 } ], },
                 {"Selector": {"Quantity": 5101}, "Qualifier": [ { Quantity:  100, Price:  1.23 }, { Quantity:  200, Price:  2.34 }, { Quantity: 300, Price: 3.45 }, ], },
             ],
         },
         Fill: {
             Cancel: 
             [
-                {"Selector": {}                               , "Qualifier": {"Reason": "Supervisory"}},
                 {"Selector": {"Quantity": 5101, "Price": 1.23}, "Qualifier": {"Reason": "UserRequested"}},
             ],
             Correct: 
             [
-                {"Selector": {}                               , "Qualifier": {"Reason": "Supervisory", Quantity:  100, Price:  1.23 }},
                 {"Selector": {"Quantity": 5101, "Price": 1.23}, "Qualifier": {"Reason": "UserRequested", Quantity:  100, Price:  1.23 }},
             ],
         },
