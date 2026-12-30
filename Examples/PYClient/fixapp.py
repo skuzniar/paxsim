@@ -44,6 +44,9 @@ class FIXApp(quickfix.Application):
         print("FIXApp - Start.")
         self.initiator.start()
 
+        if not self.waitForLogon():
+            raise Exception(f"{self.name} - Failed to logon, exiting...")
+
     def stop(self):
         print("FIXApp - Stop.")
         initiator = getattr(self, 'initiator', None)

@@ -118,10 +118,6 @@ class TheApp:
             proctl.stop()
 
     def execute(self, loader, fixapp, simctl, logmon):
-        if not fixapp.waitForLogon():
-            print(f"{self.name} - Failed to logon, exiting...")
-            return
-
         runner = Runner(fixapp, simctl, logmon)
         for idx in range(1, loader.size() + 1):
             try:
@@ -139,12 +135,7 @@ class TheApp:
             print("#|all - Run n-th test case or all.")
             print("q     - Quit.")
 
-        if not fixapp.waitForLogon():
-            print(f"{self.name} - Failed to logon, exiting...")
-            return
-
         runner = Runner(fixapp, simctl, logmon)
-
         while True:
             try:
                 opt = str(input("==> ")).strip()
