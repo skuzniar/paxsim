@@ -29,6 +29,31 @@ struct IOIAdd
 };
 #pragma pack()
 
+inline [[cppgen::auto]] std::ostream&
+operator<<(std::ostream& s, const IOIAdd& o)
+{
+    // clang-format off
+    s << "[IOIAdd]=";
+    s << "Header: "        << o.header        << ' ';
+    s << "SecurityID: "    << o.securityID    << ' ';
+    s << "OrderType: "     << o.orderType     << ' ';
+    s << "TimeInForce: "   << o.timeInForce   << ' ';
+    s << "Side: "          << o.side          << ' ';
+    s << "Quantity: "      << o.quantity      << ' ';
+    s << "Price: "         << o.price         << ' ';
+    s << "OrderCapacity: " << o.orderCapacity << ' ';
+    s << "Account: "       << o.account       << ' ';
+    s << "UserTag: "       << o.userTag       << ' ';
+    s << "Flags: "         << o.flags         << ' ';
+    s << "DecisionMaker: " << o.decisionMaker << ' ';
+    s << "MinQty: "        << o.minQty        << ' ';
+    s << "LisFlags: "      << o.lisFlags      << ' ';
+    s << "Reserved: "      << o.reserved      << ' ';
+    s << "Reserved_: "     << o.reserved_;
+    // clang-format on
+    return s;
+}
+
 } // namespace EQX::BTI
 
 #endif

@@ -20,6 +20,22 @@ struct IOIFirmup
 };
 #pragma pack()
 
+inline [[cppgen::auto]] std::ostream&
+operator<<(std::ostream& s, const IOIFirmup& o)
+{
+    // clang-format off
+    s << "[IOIFirmup]=";
+    s << "Header: "      << o.header      << ' ';
+    s << "OrderRef: "    << o.orderRef    << ' ';
+    s << "Price: "       << o.price       << ' ';
+    s << "Quantity: "    << o.quantity    << ' ';
+    s << "MinQty: "      << o.minQty      << ' ';
+    s << "UserTag: "     << o.userTag     << ' ';
+    s << "TimeInForce: " << o.timeInForce;
+    // clang-format on
+    return s;
+}
+
 } // namespace EQX::BTI
 
 #endif

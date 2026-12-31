@@ -30,6 +30,18 @@ struct Header
 };
 #pragma pack()
 
+inline [[cppgen::auto]] std::ostream&
+operator<<(std::ostream& s, const Header& o)
+{
+    // clang-format off
+    s << "[Header]=";
+    s << "Length: "   << o.length   << ' ';
+    s << "MsgType: "  << o.msgType  << ' ';
+    s << "MsgSeqNo: " << o.msgSeqNo;
+    // clang-format on
+    return s;
+}
+
 } // namespace EQX::BTI
 
 #endif

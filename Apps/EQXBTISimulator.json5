@@ -1,0 +1,22 @@
+{
+    Application: {
+        Type: "EQXBTI",
+        Log: {
+            Level: "debug",
+            File: "EQXBTISimulator.log",
+        },
+    },
+    Session: {
+        Acceptor: {
+            Port: 7777,
+        },
+        UserName: "PAXUSR",
+        Password: "PAXPAS",
+        HBInterval: 10,
+    },
+    Control: {
+        Acceptor: {
+            Port: 7888,
+        },
+    },
+}

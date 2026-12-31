@@ -27,6 +27,21 @@ struct Login
 };
 #pragma pack()
 
+inline [[cppgen::auto]] std::ostream&
+operator<<(std::ostream& s, const Login& o)
+{
+    // clang-format off
+    s << "[Login]=";
+    s << "Header: "            << o.header            << ' ';
+    s << "ProtocolVersion: "   << o.protocolVersion   << ' ';
+    s << "SenderID: "          << o.senderID          << ' ';
+    s << "Password: "          << o.password          << ' ';
+    s << "InactivityTimeout: " << o.inactivityTimeout << ' ';
+    s << "AtpSeqNo: "          << o.atpSeqNo;
+    // clang-format on
+    return s;
+}
+
 } // namespace EQX::BTI
 
 #endif

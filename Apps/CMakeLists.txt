@@ -30,5 +30,6 @@ endforeach()
 
 add_subdirectory(FIX)
 add_subdirectory(OUCH)
+add_subdirectory(EQX)
 add_subdirectory(BOE)
 add_subdirectory(TXSE)

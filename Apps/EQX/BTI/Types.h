@@ -66,6 +66,12 @@ struct Char
         return *this;
     }
 
+    operator std::string_view() const
+    {
+        std::string_view sv = { value.data(), value.size() };
+        return value[0] == 0 ? std::string_view() : sv.substr(0, sv.find('\0', 0));
+    }
+
     bool operator==(const Char& other) const
     {
         return static_cast<std::string_view>(*this) == static_cast<std::string_view>(other);
@@ -73,6 +79,15 @@ struct Char
     bool operator!=(const Char& other) const
     {
         return !this->operator==(other);
+    }
+
+    bool operator==(std::string_view v) const
+    {
+        return v == static_cast<std::string_view>(*this);
+    }
+    bool operator!=(std::string_view v) const
+    {
+        return not operator==(v);
     }
 
     char* data()
@@ -90,20 +105,9 @@ struct Char
         return N;
     }
 
-    operator std::string_view() const
-    {
-        std::string_view sv = { value.data(), value.size() };
-        return value[0] == 0 ? std::string_view() : sv.substr(0, sv.find('\0', 0));
-    }
-
     friend std::ostream& operator<<(std::ostream& os, const Char& a)
     {
         return os << std::string_view(a);
-    }
-
-    friend std::string to_json(const Char& a, bool)
-    {
-        return '"' + std::string(std::string_view(a)) + '"';
     }
 };
 #pragma pack()
@@ -381,6 +385,11 @@ operator<<(std::ostream& s, const LISFlags& o)
 struct ResponseFlags
 {
     u8 value = 0;
+
+    ResponseFlags(u8 v = 0)
+      : value(v)
+    {
+    }
 
     enum : u8
     {

@@ -14,6 +14,16 @@ struct Heartbeat
 };
 #pragma pack()
 
+inline [[cppgen::auto]] std::ostream&
+operator<<(std::ostream& s, const Heartbeat& o)
+{
+    // clang-format off
+    s << "[Heartbeat]=";
+    s << "Header: " << o.header;
+    // clang-format on
+    return s;
+}
+
 } // namespace EQX::BTI
 
 #endif

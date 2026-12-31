@@ -18,6 +18,20 @@ struct IcebergOrderRefresh
 };
 #pragma pack()
 
+inline [[cppgen::auto]] std::ostream&
+operator<<(std::ostream& s, const IcebergOrderRefresh& o)
+{
+    // clang-format off
+    s << "[IcebergOrderRefresh]=";
+    s << "Header: "       << o.header       << ' ';
+    s << "OrderRef: "     << o.orderRef     << ' ';
+    s << "OrigAqxOrdID: " << o.origAqxOrdID << ' ';
+    s << "NewAqxOrdID: "  << o.newAqxOrdID  << ' ';
+    s << "Quantity: "     << o.quantity;
+    // clang-format on
+    return s;
+}
+
 } // namespace EQX::BTI
 
 #endif

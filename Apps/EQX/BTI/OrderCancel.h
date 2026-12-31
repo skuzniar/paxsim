@@ -18,6 +18,20 @@ struct OrderCancel
 };
 #pragma pack()
 
+inline [[cppgen::auto]] std::ostream&
+operator<<(std::ostream& s, const OrderCancel& o)
+{
+    // clang-format off
+    s << "[OrderCancel]=";
+    s << "Header: "        << o.header        << ' ';
+    s << "OrderRef: "      << o.orderRef      << ' ';
+    s << "UserTag: "       << o.userTag       << ' ';
+    s << "Flags: "         << o.flags         << ' ';
+    s << "DecisionMaker: " << o.decisionMaker;
+    // clang-format on
+    return s;
+}
+
 } // namespace EQX::BTI
 
 #endif

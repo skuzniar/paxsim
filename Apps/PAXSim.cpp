@@ -2,6 +2,7 @@
 
 #include "FIX/FIX42Server.h"
 #include "OUCH/OUCH50Server.h"
+#include "EQX/BTIServer.h"
 #include "BOE/BOE2EQTServer.h"
 #include "BOE/BOE3EQTServer.h"
 
@@ -93,6 +94,8 @@ main(int argc, char* argv[])
             FIX::FIX42::run(config, iocontext);
         } else if (type == "OUCH50") {
             OUCH::OUCH50::run(config, iocontext);
+        } else if (type == "EQXBTI") {
+            EQX::BTI::run(config, iocontext);
         } else if (type == "BOE2EQT") {
             boe::boe2::run(config, iocontext);
         } else if (type == "BOE3EQT") {

@@ -20,11 +20,39 @@ struct LoginResponse
         UnknownSourceNetwork = 5,
     };
 
+    friend [[cppgen::auto]] std::ostream& operator<<(std::ostream& s, ResultCode o)
+    {
+        switch (o) {
+                // clang-format off
+            case ResultCode::Successful:           s << "0(Successful)";           break;
+            case ResultCode::AlreadyLoggedIn:      s << "1(AlreadyLoggedIn)";      break;
+            case ResultCode::SequenceNumberError:  s << "2(SequenceNumberError)";  break;
+            case ResultCode::UnsupportedProtocol:  s << "3(UnsupportedProtocol)";  break;
+            case ResultCode::FailedAuthentication: s << "4(FailedAuthentication)"; break;
+            case ResultCode::UnknownSourceNetwork: s << "5(UnknownSourceNetwork)"; break;
+            default: s << std::to_string(static_cast<std::underlying_type_t<ResultCode>>(o)) + "(Invalid ResultCode)"; break;
+                // clang-format on
+        };
+        return s;
+    }
+
     Header     header = { Type, sizeof(LoginResponse) };
     ResultCode resultCode{};
     u64        clientSeqNo{};
 };
 #pragma pack()
+
+inline [[cppgen::auto]] std::ostream&
+operator<<(std::ostream& s, const LoginResponse& o)
+{
+    // clang-format off
+    s << "[LoginResponse]=";
+    s << "Header: "      << o.header      << ' ';
+    s << "ResultCode: "  << o.resultCode  << ' ';
+    s << "ClientSeqNo: " << o.clientSeqNo;
+    // clang-format on
+    return s;
+}
 
 } // namespace EQX::BTI
 

@@ -24,6 +24,24 @@ struct OrderAddResponse
 };
 #pragma pack()
 
+inline [[cppgen::auto]] std::ostream&
+operator<<(std::ostream& s, const OrderAddResponse& o)
+{
+    // clang-format off
+    s << "[OrderAddResponse]=";
+    s << "Header: "         << o.header         << ' ';
+    s << "OrderRef: "       << o.orderRef       << ' ';
+    s << "MarketDataID: "   << o.marketDataID   << ' ';
+    s << "Status: "         << o.status         << ' ';
+    s << "TradedQuantity: " << o.tradedQuantity << ' ';
+    s << "Timestamp: "      << o.timestamp      << ' ';
+    s << "UserTag: "        << o.userTag        << ' ';
+    s << "Flags: "          << o.flags          << ' ';
+    s << "StatusDetail: "   << o.statusDetail;
+    // clang-format on
+    return s;
+}
+
 } // namespace EQX::BTI
 
 #endif

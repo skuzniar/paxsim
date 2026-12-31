@@ -36,6 +36,36 @@ struct OrderAddExtended
 };
 #pragma pack()
 
+inline [[cppgen::auto]] std::ostream&
+operator<<(std::ostream& s, const OrderAddExtended& o)
+{
+    // clang-format off
+    s << "[OrderAddExtended]=";
+    s << "Header: "          << o.header          << ' ';
+    s << "SecurityID: "      << o.securityID      << ' ';
+    s << "OrderType: "       << o.orderType       << ' ';
+    s << "TimeInForce: "     << o.timeInForce     << ' ';
+    s << "Side: "            << o.side            << ' ';
+    s << "Quantity: "        << o.quantity        << ' ';
+    s << "Price: "           << o.price           << ' ';
+    s << "OrderCapacity: "   << o.orderCapacity   << ' ';
+    s << "Account: "         << o.account         << ' ';
+    s << "UserTag: "         << o.userTag         << ' ';
+    s << "Flags: "           << o.flags           << ' ';
+    s << "DecisionMaker: "   << o.decisionMaker   << ' ';
+    s << "DisplayQuantity: " << o.displayQuantity << ' ';
+    s << "MinQty: "          << o.minQty          << ' ';
+    s << "LisFlags: "        << o.lisFlags        << ' ';
+    s << "Reserved0: "       << o.reserved0       << ' ';
+    s << "Reserved1: "       << o.reserved1       << ' ';
+    s << "Reserved2: "       << o.reserved2       << ' ';
+    s << "Reserved3: "       << o.reserved3       << ' ';
+    s << "DisplayLowQty: "   << o.displayLowQty   << ' ';
+    s << "DisplayHighQty: "  << o.displayHighQty;
+    // clang-format on
+    return s;
+}
+
 } // namespace EQX::BTI
 
 #endif

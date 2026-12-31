@@ -25,6 +25,27 @@ struct Trade
 };
 #pragma pack()
 
+inline [[cppgen::auto]] std::ostream&
+operator<<(std::ostream& s, const Trade& o)
+{
+    // clang-format off
+    s << "[Trade]=";
+    s << "Header: "       << o.header       << ' ';
+    s << "OrderRef: "     << o.orderRef     << ' ';
+    s << "Quantity: "     << o.quantity     << ' ';
+    s << "Price: "        << o.price        << ' ';
+    s << "Side: "         << o.side         << ' ';
+    s << "TradeRef: "     << o.tradeRef     << ' ';
+    s << "Reserved: "     << o.reserved     << ' ';
+    s << "LiqIndicator: " << o.liqIndicator << ' ';
+    s << "SecurityID: "   << o.securityID   << ' ';
+    s << "Timestamp: "    << o.timestamp    << ' ';
+    s << "UserTag: "      << o.userTag      << ' ';
+    s << "Flags: "        << o.flags;
+    // clang-format on
+    return s;
+}
+
 } // namespace EQX::BTI
 
 #endif
